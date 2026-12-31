@@ -119,7 +119,7 @@ def put(kind, item, there):
 
 
 prepare_terms(site.get("media", []))
-with ThreadPoolExecutor(4) as pool:
+with ThreadPoolExecutor(4 if wp.PROJECT == "preview" else 2) as pool:  # gentle with a real host and its firewall
     if site.get("media"):
         print(f"  pictures in the library: {len(list(pool.map(picture, site['media'])))}")
     for kind, items in lists.items():
