@@ -2,12 +2,16 @@
 
 ## §21. Extending to several pages [Tested: blog project (5 pages, blog), migration project (6 pages + posts); locally]
 
-The setup so far is for a single page. For a static site with several pages, this is the arrangement that worked in two projects:
+The setup so far is for a single page, and so is the shipped code: `xx_page_type()`, `xx_part()`, `customizer.php` and `build.py` know one page per language. Everything in this section is written in the project, starting from those files. For a static site with several pages, this is the arrangement that worked in two projects:
 
 **Parts:**
 - `parts/_shared/` (header, footer, shared definitions; once) and `parts/<key>/head.html`, `body.html` per page type.
 - **The shared part is placed in the body with a marker:** `{{XX_HEADER}}`, `{{XX_FOOTER}}` (or, under one name, `{{XX_PART:defs|header|footer}}`). The order "index.php prints shared top + body + shared bottom" did not hold: the skip link and the intro layer came before the header, and on the home page the header was inside a wrapper.
 - **The shared part is not exactly the same everywhere; normalise it first.** The header and footer carry addresses that change per page: the brand link (`#top` on the home page, the home page on the others), the menu (`#section` / `../index.html#section`), the blog link, the target of "back to top". These become placeholders (`{{XX_BRAND}}`, `{{XX_HOME_ANCHOR}}`, `{{XX_BLOG}}`, `{{XX_TOP}}`); the build takes their values from the source and writes them to `pages.json`. Then build.py compares the copies on every page and stops if they differ. A small element that differs only in whitespace ("Skip to content", for example) is not taken into the shared part.
+- **`xx_part()` reads one folder per page or shared part,** and so does `build.py`. Placeholders such as `{{XX_HEADER}}` are not in the shipped list that build.py accepts; add them there. `fields.py` leaves a text that is only a placeholder alone.
+- **Customizer:** run `fields.py` once per folder, and give each folder its own panel. Field keys can repeat between pages, so the option id needs the folder name in front (`about-…`, `header-…`).
+- **Hiding a section and its menu link:** `fields.py` looks for `#…` links in the same file. With the menu in a shared header it finds none and the link stays on the page. Record the `id`s of every page's sections, and hide the links on the page once it has been put together, not in each part.
+- **The 404 and the text pages** need the shared header and footer too: `text-page.php` prints the same two parts instead of its own.
 - **On the home page section links stay a bare `#…`.** The design's script may move the focus only for addresses that start with `#`; with a full address the focus is lost when going from the menu to a section. `{{XX_HOME_ANCHOR}}` is empty on the home page.
 
 **Routing by query type, slug mapping only when needed:**
@@ -22,6 +26,8 @@ The setup so far is for a single page. For a static site with several pages, thi
 
 **Dynamic content (blog):**
 - Posts stay WordPress posts: address, SEO data, sitemap and order are WordPress's.
+- **Getting the design's posts and pages into WordPress:** with a REST password, `POST /wp/v2/pages` and `/wp/v2/posts` with title, slug, date, excerpt and content, as drafts first, found again by slug so that a second run makes no copies. Without one, a WXR file the client imports under Tools → Import → WordPress; `importWxr` in Playground read such a file **[Tested: Playground]**, the admin screen was not tried **[Unverified]**. Then the home page under Settings → Reading and the permalinks have to be set; write these steps into the delivery.
+- **Titles and descriptions of the inner pages** have no fallback in the theme; enter them in the SEO plugin, and list them in the delivery (§7).
 - The body of posts that exist in the source is printed from data taken out of the source. The template is taken from the source and **tested backwards**: template + data = source, character by character. New posts use the same template with WordPress data **[Tested: blog project]**.
 - For lists `{{XX_LIST:<context>}}` + a card template; differences that depend on a card's position (featured/secondary, the `--i` delay, `loading`) are rules in PHP.
 - If the list is left as a static part of the source, a new post opens but does not show in the list; if posts will be added regularly the list is made with `WP_Query`.

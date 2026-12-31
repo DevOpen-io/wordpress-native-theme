@@ -3,12 +3,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$xx_tr  = 'tr' === xx_lang();
+$xx_tr      = 'tr' === xx_lang();
 $xx_missing = 'text' !== xx_page_type();
-$xx_home = function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+$xx_home    = function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+$xx_heading = $xx_tr ? 'Sayfa bulunamadı' : 'Page not found';
 if ( $xx_missing ) {
 	status_header( 404 );
 	nocache_headers();
+	add_filter(
+		'document_title_parts',
+		function ( $xx_parts ) use ( $xx_heading ) {
+			return array_merge( $xx_parts, array( 'title' => $xx_heading ) );
+		}
+	);
 }
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -20,11 +27,21 @@ if ( $xx_missing ) {
 <?php endif; ?>
 <?php wp_head(); ?>
 <style>
-:root { --ink: #111; --paper: #fff; --accent: #c00; --f: "Brand Sans", Arial, sans-serif; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f); }
-.xx-text { max-width: 760px; margin: 0 auto; padding: 96px 20px; }
+:root { --ink: #111; --paper: #fff; --accent: #c00; --on-accent: #fff; --f: "Brand Sans", Arial, sans-serif; --edge: clamp(20px, 5vw, 64px); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--f); overflow-wrap: break-word; }
+a { color: inherit; }
+h1 { font-size: clamp(32px, 6vw, 64px); line-height: 1.1; margin: 0 0 32px; }
+img { max-width: 100%; height: auto; }
+.xx-header, .xx-footer { padding: 24px var(--edge); }
+.xx-header a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
+.xx-header svg, .xx-header img { height: 40px; width: auto; }
+.xx-text { flex: 1; width: 100%; max-width: calc(760px + 2 * var(--edge)); padding: 40px var(--edge) 96px; }
+.xx-missing { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px var(--edge) 96px; }
 .xx-404 { background: var(--ink); color: var(--paper); }
-.xx-missing { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: 120px 20px 72px; }
+.xx-button { display: inline-block; padding: 14px 24px; background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.xx-footer { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.xx-footer a { padding: 10px 0; }
 </style>
 <?php
 xx_child_theme_style();
@@ -33,11 +50,11 @@ do_action( 'xx_head_end' );
 </head>
 <body class="<?php echo $xx_missing ? 'xx-404' : 'xx-page'; ?>">
 <?php wp_body_open(); ?>
-<header class="xx-header"><a href="<?php echo esc_url( $xx_home ); ?>" aria-label="<?php echo esc_attr( $xx_tr ? 'Ana sayfa' : 'Home' ); ?>">LOGO</a></header>
+<header class="xx-header"><a href="<?php echo esc_url( $xx_home ); ?>" aria-label="<?php echo esc_attr( $xx_tr ? 'Ana sayfa' : 'Home' ); ?>"><?php echo xx_logo_html(); ?></a></header>
 <?php if ( $xx_missing ) : ?>
 <main class="xx-missing">
 <p class="xx-code">404</p>
-<h1><?php echo esc_html( $xx_tr ? 'Sayfa bulunamadı' : 'Page not found' ); ?></h1>
+<h1><?php echo esc_html( $xx_heading ); ?></h1>
 <a class="xx-button" href="<?php echo esc_url( $xx_home ); ?>"><?php echo esc_html( $xx_tr ? 'Ana sayfaya dön' : 'Back to home' ); ?></a>
 </main>
 <?php else : ?>
@@ -51,6 +68,7 @@ while ( have_posts() ) {
 ?>
 </main>
 <?php endif; ?>
+<footer class="xx-footer"><a href="<?php echo esc_url( $xx_home ); ?>"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></a><?php the_privacy_policy_link(); ?></footer>
 <?php wp_footer(); ?>
 </body>
 </html>

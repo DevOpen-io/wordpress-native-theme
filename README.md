@@ -39,10 +39,10 @@ skills/wordpress-native-theme/
   SKILL.md            decision table, architecture, working rules, file index
   references/         one file per topic (theme, languages, media, forms, speed, testing, release, migration)
   assets/theme/       starter theme and Customizer panel
-  scripts/            field generator, packaging, REST helper, credential prompt
+  scripts/            page builder, field generator, prefix change, packaging, REST helper, credential prompt
 ```
 
-The build and test scripts named in the text depend on the design, so they are not included; `references/script-contracts.md` says what each one has to do.
+The shipped theme and `build.py` cover one page in one or two languages. Designed blogs and several designed pages need project code (`references/multi-page-sites.md`). The other scripts named in the text depend on the design, so they are not included; `references/script-contracts.md` says what each one has to do.
 
 ## Landing page
 

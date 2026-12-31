@@ -15,7 +15,7 @@ MSYS_NO_PATHCONV=1 node_modules/.bin/wp-playground-cli php --wordpress-install-m
   --skip-sqlite-setup --mount-dir <theme folder> /t -- -l /t/functions.php
 ```
 
-See it fail once on a broken file; after that every theme file is checked before packaging.
+`<theme folder>` is a Windows path (`C:/…`); a Git Bash path (`/c/…`) is not found, `cygpath -m <folder>` converts it. See it fail once on a broken file; after that every theme file is checked before packaging.
 
 ### 13.2 Local WordPress: Playground [Tested]
 
@@ -40,6 +40,7 @@ Playground CLI 3.1.64 traps **[Tested: blog and migration projects]**:
 - **Permalinks cannot be set with `update_option`.** `$wp_rewrite->set_permalink_structure()`, `set_category_base()`, `create_initial_taxonomies()`, then `flush_rewrite_rules()`.
 - **Site language and permalinks must match the live site** (blueprint `setSiteLanguage: tr_TR`). Otherwise date and address differences look real.
 - **The first request is a 302 and wants a cookie;** curl and scripts need a cookie jar.
+- **The server answers before the blueprint has finished.** Do not open the site before the line `Ready! WordPress is running on …`: a 200 can still come from the default theme, and a visit during the setup can undo Polylang's settings (§6.1).
 - **Lighthouse is meaninglessly low in Playground:** PHP-wasm adds 0.6–1 s to the first byte of every page. Save the HTML WordPress produces and measure it as a static page (like a cached one); every measurement at least twice.
 - **Headless Chrome with `--window-size=390` does not give a real mobile width;** take screenshots with CDP device emulation.
 - **To try the Customizer preview** use an auto-login mu-plugin that only works from 127.0.0.1 (`?xx_test_login=1`). Never upload it to a live site.
@@ -53,7 +54,8 @@ Goal: the page in WordPress is the same as the client's file; the only differenc
 - `.tests/pure_source.py` writes the client's file without any of our additions to `source/pure-en|tr` (TR: the client's own translation code).
 - `.tests/measure.py <url> <folder>`: on 11 screens (width **and** height: 1440×900 … 360×640) the top and height of every section, and the position, size and type style of every text leaf; also the fixed layers. For the source, `SOURCE_PATH=source/pure-xx/index.html LANG=xx`.
 - `.tests/states.py <url> <folder>`: interaction states (menu, dialogs, form steps and thank-you, counter and gallery stops, playing videos, console errors) with the same steps on both sides.
-- When a font loads late a one-off deviation can appear; measure the difference again on the same screen.
+- When a font loads late, or an entrance animation is still running, a one-off deviation can appear; let the page settle and measure again on the same screen. Compare the design with itself first: that difference is the noise of the measurement.
+- **A design without `<!DOCTYPE html>`** (common in chat exports) is shown in quirks mode, while the theme prints a DOCTYPE, so sizes can differ. Measure against a copy that starts with `<!DOCTYPE html>` and put this on the list of deliberate differences.
 - The report says "0 differences" or "only these differences: …".
 - Give the measuring scripts a timeout (one hung forever). Choose the scroll position as an absolute value, not as a share of the page height; otherwise two pages of different heights show false shifts. In the menu test, clicking a link goes to another page and spoils the measurement.
 
@@ -73,7 +75,7 @@ To try things under server conditions without touching the live site, keep a sep
 
 ### 13.7 After release: health check [Tested]
 
-`python3 -I .tests/health.py` (~15 s, exit code 0/1). It looks only at public pages and does not touch security paths:
+`python -I .tests/health.py` (~15 s, exit code 0/1). It looks only at public pages and does not touch security paths:
 - EN/TR home page 200, `html lang`, title, the language button goes to the other language (Polylang), canonical is right (Rank Math), the parts are complete (no placeholder left, main sections present);
 - the font file in the theme, the hero film sources and the poster 200;
 - legal pages 200, a missing address 404 in both languages;

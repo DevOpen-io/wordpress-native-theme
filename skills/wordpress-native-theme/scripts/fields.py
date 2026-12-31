@@ -1,9 +1,9 @@
 """Turns the texts, images, logos and outbound links of a built body.html into Customizer fields
 and prepares a show/hide switch for every section (§4.6).
 
-python fields.py <theme>/parts/en --prefix XX [--skip id1,id2]
+python fields.py <theme>/parts/en [--prefix XX] [--skip id1,id2]
 
-Run it after build.py. It writes {{XX_F:key}} and {{XX_S:section}} into body.html and a fields.json next to it.
+build.py runs it at the end; after a hand-made build run it yourself. It writes {{XX_F:key}} and {{XX_S:section}} into body.html and a fields.json next to it.
 It only cuts text out and puts placeholders in: if filling the defaults back does not give the source
 byte for byte, it stops without writing anything.
 Keys come from the original text, so a sentence that changes in the design gets a new field; the script reports those.
@@ -11,12 +11,13 @@ Keys come from the original text, so a sentence that changes in the design gets 
 import argparse, hashlib, html, json, pathlib, re, sys
 from html.parser import HTMLParser
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
-SKIP = {"script", "style", "textarea", "pre", "code", "svg", "noscript", "template", "select", "iframe", "object"}
+SKIP = {"script", "style", "textarea", "pre", "code", "svg", "noscript", "template", "iframe", "object"}
 REGION = {"header": "Header", "nav": "Menu", "section": "Section", "article": "Article", "aside": "Sidebar", "footer": "Footer"}
 LABEL = {"h1": "Main heading", "h2": "Heading", "h3": "Subheading", "h4": "Subheading", "h5": "Subheading", "h6": "Subheading",
          "a": "Link text", "button": "Button", "summary": "Question", "li": "List item", "label": "Form label",
-         "p": "Text", "blockquote": "Quote", "figcaption": "Caption", "dt": "Term", "dd": "Description", "th": "Table heading", "td": "Table cell"}
+         "p": "Text", "option": "Form option", "blockquote": "Quote", "figcaption": "Caption", "dt": "Term", "dd": "Description", "th": "Table heading", "td": "Table cell"}
 
 
 class Reader(HTMLParser):
@@ -55,7 +56,11 @@ class Reader(HTMLParser):
             a += 1
         while b > a and self.src[b - 1] in " \t\r\n\f":
             b -= 1
-        if a < b and not self.skipped() and re.search(r"\w", html.unescape(self.src[a:b])):
+        # a text that is only a placeholder ({{XX_HEADER}}) is filled by the theme; an <option> without a value sends its
+        # own text, so translating it in the Customizer would change what the form posts
+        shown = re.sub(r"\{\{.*?\}\}", "", html.unescape(self.src[a:b]))
+        posts_text = any(e["tag"] == "option" and not e["value"] for e in self.stack)
+        if a < b and not self.skipped() and not posts_text and re.search(r"\w", shown):
             self.add("text", a, b, next((LABEL[e["tag"]] for e in reversed(self.stack) if e["tag"] in LABEL), "Short text"))
             i = self.region()
             heading = next((e for e in self.stack if e["tag"] in ("h1", "h2", "h3")), None)
@@ -81,7 +86,7 @@ class Reader(HTMLParser):
         if tag == "svg" and not self.skipped() and self.stack and self.stack[-1]["tag"] == "a" and not self.src[self.stack[-1]["inner"]:start].strip():
             self.logo = start
         if tag not in VOID and not raw.endswith("/>"):
-            self.stack.append({"tag": tag, "skip": skip, "region": r, "inner": self.last})
+            self.stack.append({"tag": tag, "skip": skip, "region": r, "inner": self.last, "value": "value" in o})
         if skip or self.skipped():
             return
         if tag == "img":
@@ -89,7 +94,9 @@ class Reader(HTMLParser):
                 self.passed.append("image with srcset: " + o.get("src", "")[:80])
             else:
                 size = f"Original size {o['width']} × {o['height']} px." if o.get("width") and o.get("height") else ""
-                self.attr(start, raw, "src", "image", "Image", size)
+                r = self.regions[self.region()] if self.region() is not None else None
+                logo = r and r["tag"] in ("header", "footer") and r["links"] == 1 and self.stack[-1]["tag"] == "a"
+                self.attr(start, raw, "src", "image", "Logo" if logo else "Image", size)
             self.attr(start, raw, "alt", "attr", "Image description")
         elif tag == "a" and re.match(r"(?:https?:|mailto:|tel:)", o.get("href", "")):
             self.attr(start, raw, "href", "link", "Link address")
@@ -132,13 +139,16 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:24] or "section"
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("folder")
-    p.add_argument("--prefix", default="XX")
+    p.add_argument("--prefix", default="", help="read from functions.php when left out")
     p.add_argument("--skip", default="", help="ids of elements that must not become fields (text the design's script fills in)")
-    a = p.parse_args()
+    a = p.parse_args(argv)
     folder = pathlib.Path(a.folder)
+    code = folder.resolve().parents[1] / "functions.php"
+    found = re.search(r"function (\w+?)_lang\(", code.read_text(encoding="utf-8")) if code.is_file() else None
+    a.prefix = a.prefix or (found[1].upper() if found else "XX")
     body = (folder / "body.html").read_bytes().decode("utf-8")
     if re.search(r"\{\{" + a.prefix + "_[FS]:", body):
         sys.exit("body.html already has fields; run build.py again first.")

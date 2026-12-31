@@ -14,7 +14,7 @@ The map is `setup/media.json`: `"assets/…/file" → {id, url, alt, md5}`.
 
 ### 8.2 Fonts: in the theme, local [Tested]
 
-Google Fonts is not used (outside request, privacy, speed). The design's `@font-face` files (woff2 + licence, OFL for example) are copied into the theme: `<theme>/assets/fonts/<family>/`. The media library may not accept woff2, and the font is part of the theme. The address is `{{XX_THEME}}/assets/fonts/…`. The text page and the 404 get the same files through `parts/fonts.css` (build.py writes the `@font-face` rules with relative addresses). For a commercial typeface ask for the web licence.
+Google Fonts is not used (outside request, privacy, speed). If the design links it, `build.py --fetch-fonts` downloads the woff2 files into the theme and writes the same `@font-face` rules with local addresses; several weights of a variable font share one file, so keep all the rules **[Tested: Playground]**. The design's `@font-face` files (woff2 + licence, OFL for example) are copied into the theme: `<theme>/assets/fonts/<family>/`. The media library may not accept woff2, and the font is part of the theme. The address starts with `{{XX_THEME}}/assets/`. The text page and the 404 get the same files through `parts/fonts.css` (build.py writes the `@font-face` rules with relative addresses). For a commercial typeface ask for the web licence.
 
 **First thing to check after an upload:** does a woff2 in the theme and `parts/fonts.css` return 200 on the live site. On a 403/404 the site falls back to the substitute font.
 

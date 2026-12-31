@@ -32,13 +32,31 @@ Section numbers (§) are shared by all files; when the text says "see §14.4", f
 | File | Place in the project |
 |---|---|
 | [assets/theme/](assets/theme/) (`functions.php`, `customizer.php`, `index.php`, `text-page.php`, `style.css`, `assets/customizer-*.js`) | `wp/theme/<theme>/` |
-| [scripts/fields.py](scripts/fields.py) (turns texts and images into Customizer fields) | `wp/theme/` (§4.6) |
+| [scripts/rename.py](scripts/rename.py) (gives the theme its own prefix) | `wp/theme/` |
+| [scripts/build.py](scripts/build.py) (one HTML page → theme parts, files, fonts) | `wp/theme/` (§5.2) |
+| [scripts/fields.py](scripts/fields.py) (turns texts and images into Customizer fields; build.py runs it) | `wp/theme/` (§4.6) |
 | [scripts/package.sh](scripts/package.sh) (macOS), [scripts/package.py](scripts/package.py) (Windows, Linux) | `wp/theme/` (§5.3) |
 | [scripts/wp.py](scripts/wp.py), [scripts/save-credentials.sh](scripts/save-credentials.sh) | `wp/setup/` |
 
-After copying the theme files, change every `xx` in the PHP and JS to two letters for the brand, and every `XX` to the same letters in capitals (`xx_`, `xx/v1`, `xxCustomizer`, `xx:` all follow the same rule). If the design has no form, delete the REST route and the functions `xx_rate_limit`, `xx_submit` and `xx_forminator_form` from `functions.php`, so that no unused endpoint stays open. In `functions.php`, set the `XX_LANGS` constant (a single value on a one-language site), the form names, the option lists and `info@example.com`; remove fields the design's form does not have from both the validation and the saved values (§9). `text-page.php` is a skeleton: take its colours, typeface and logo from the design. For a language other than TR/EN, or a third language, `XX_LANGS` is not enough: also adapt the `{{XX_EN}}` / `{{XX_TR}}` lines in `xx_placeholders()` and the `$xx_tr` texts in `text-page.php`.
+From a finished single page to a theme package, in this order (`<skill>` is this skill's folder; copy `package.py` to `wp/theme/` first):
 
-The other scripts named in the text (`transform.py`, `build.py`, `media.py`, `health.py`…) **do not ship with this skill**. Every design's HTML is different, so they are written per project; [script-contracts.md](references/script-contracts.md) says what each must do.
+```
+cp -r <skill>/assets/theme wp/theme/<theme>          then fill in style.css (name, author, version)
+python -I <skill>/scripts/rename.py wp/theme/<theme> ab           two letters for the brand
+python -I <skill>/scripts/build.py <page.html> wp/theme/<theme>   head, body, files, fonts, Customizer fields
+python -I wp/theme/package.py <theme>                             <theme>-<version>.zip
+```
+
+`build.py` stops where the page would break on the site and prints `CHECK` lines for what a person has to decide; go through all of them. After renaming, set by hand:
+
+- **`functions.php`:** the `XX_LANGS` constant (a single value on a one-language site; the `{{XX_EN}}` / `{{XX_TR}}` lines can stay, they are only used if a part asks for them), the form names and the option lists. Remove fields the design's form does not have from both the validation and the saved values (§9). Notifications go to the site administrator's address; for another recipient use the `xx_submission_email` filter.
+- **No form in the design:** delete the REST route, the functions `xx_rate_limit`, `xx_submit` and `xx_forminator_form`, and the `{{XX_REST}}` line in `xx_placeholders()`, so that no unused endpoint stays open.
+- **`text-page.php`:** the colours and the typeface in its `<style>`. The logo comes from the design's header on its own, or the site name if there is none.
+- **A language other than TR/EN, or a third one:** `XX_LANGS` is not enough; also adapt the `{{XX_EN}}` / `{{XX_TR}}` lines in `xx_placeholders()` and the `$xx_tr` texts in `text-page.php`.
+
+**The shipped theme is for one page** (in one or two languages) plus plain text pages. Posts and other pages open in the look of `text-page.php`; a designed blog, a post list or several designed pages need the project code described in §21.
+
+The other scripts named in the text (`transform.py`, `media.py`, `health.py`…) **do not ship with this skill**. Every design's HTML is different, so they are written per project; [script-contracts.md](references/script-contracts.md) says what each must do. A one-language page that needs no change can go straight to `build.py`.
 
 ## Placeholders
 
@@ -59,7 +77,7 @@ The other scripts named in the text (`transform.py`, `build.py`, `media.py`, `he
 
 The projects behind this: the **single-page project** (bilingual, video-heavy; live), the **blog project** (5 pages + blog, static source; local) and the **migration project** (from a live Elementor site, 6 pages + posts + form; local).
 
-Versions (December 2026): WordPress 6.x (the theme needs at least 6.5 and PHP 8.0), Polylang 3.9.2 (free), Rank Math 1.0.283, Forminator 1.58.6, LiteSpeed Cache 7.9.4, Loginizer 2.1.4, UpdraftPlus 1.26.16. Tools: Lighthouse 13.6.0, `@wp-playground/cli` 3.1.64, `@php-wasm/cli` 3.1.64. The theme was also tried in Playground with WordPress 7.2, PHP 8.5 and Forminator 1.59.1. Newer versions may behave differently; check a plugin-specific setting before applying it.
+Versions (December 2026): WordPress 6.x (the theme needs at least 6.5 and PHP 8.0), Polylang 3.9.2 (free), Rank Math 1.0.283, Forminator 1.58.6, LiteSpeed Cache 7.9.4, Loginizer 2.1.4, UpdraftPlus 1.26.16. Tools: Lighthouse 13.6.0, `@wp-playground/cli` 3.1.64, `@php-wasm/cli` 3.1.64. The theme was also tried in Playground with WordPress 7.2, PHP 8.5 and Forminator 1.59.1: four different designs built with the shipped scripts alone came out with 0 differing pixels at 1440 and 390 px. Newer versions may behave differently; check a plugin-specific setting before applying it.
 
 ## §1. When this route, and when not
 
@@ -72,7 +90,7 @@ Versions (December 2026): WordPress 6.x (the theme needs at least 6.5 and PHP 8.
 | Few plugins, small attack surface | Good fit | Builder + its plugins |
 | The client will change text, images or links | Good fit: in the Customizer, by clicking in the preview; sections can be hidden too (§4.6) | Good fit |
 | The client will add sections or change the layout | Not a fit: code + build + upload | Good fit |
-| Blog, many pages, products | Blog and a few pages with the setup in §21 (tried locally in two projects); not a product catalogue | Good fit (ACF, WooCommerce) |
+| Blog, many pages, products | Blog and a few pages with the setup in §21 (tried locally; its code is written per project); not a product catalogue | Good fit (ACF, WooCommerce) |
 
 **Say the cost plainly:** only existing texts, images and outbound links change in the admin, and sections can be hidden (§4.6). Layout, colour or a new section is worked into the source, built, uploaded as a theme package, and the cache is cleared. Plain text pages such as the legal ones can be edited in the admin (see §10). Collect small changes and ship them in one release; uploading a package for every little thing is tiring and adds risk on a busy site (see §14).
 
@@ -87,7 +105,7 @@ source/<version>-en|tr/index.html
    │  theme/build.py           split head/body, media paths to library addresses, placeholders, fonts
    ▼
 theme/<theme>/parts/<lang>/head.html + body.html
-   │  theme/fields.py          Customizer fields
+   │  theme/fields.py          Customizer fields (build.py runs it at the end)
    │  theme/package.py|sh      <theme>-<version>.zip
    ▼
 WordPress: index.php prints the parts on the front page, functions.php fills the placeholders
@@ -99,7 +117,7 @@ Principles:
 3. **No fixed addresses in the parts.** Site address, uploads folder, language home pages and theme folder are placeholders, filled while the theme runs. Moving the site from a subfolder to the root does not change the theme **[Tested]**.
 4. **The theme does not crash without its plugins.** Polylang, Rank Math and Forminator calls are guarded with `function_exists` / `class_exists`. If a plugin is switched off its feature goes, the site does not turn white.
 5. **No comments reach the site.** Notes stay in the sources and in PROJECT.md; there are none in the theme's PHP or in the parts (§5.4).
-6. **Title, description, canonical and sitemap belong to the SEO plugin.** The theme prints no `<title>` or description (§7).
+6. **Title, description, canonical and sitemap belong to the SEO plugin.** Only while there is none does the theme print the design's own title and description on the home page (§7).
 
 ## §22. Working rules
 

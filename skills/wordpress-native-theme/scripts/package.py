@@ -5,6 +5,7 @@ python theme/package.py <theme> <theme>-video "Name Video"  same code, separate 
 """
 import pathlib, re, sys, zipfile
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 if len(sys.argv) not in (2, 4):
     sys.exit(__doc__)
 root = pathlib.Path(__file__).resolve().parent

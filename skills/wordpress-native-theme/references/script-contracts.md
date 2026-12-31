@@ -1,6 +1,6 @@
 # Script contracts
 
-The scripts in this file do not ship with the skill. They depend on the HTML structure of the design, so they are written in each project. The tables say what each one must do and what it must check; the details are in the section named. One rule for all: if a script cannot find the structure it relies on, it stops; it never produces broken output silently (§2).
+The scripts in this file do not ship with the skill, except `build.py`, which covers a page in one HTML file. The others depend on the HTML structure of the design, so they are written in each project. The tables say what each one must do and what it must check; the details are in the section named. One rule for all: if a script cannot find the structure it relies on, it stops; it never produces broken output silently (§2).
 
 Paths are relative to the `wp/` folder (§3).
 
@@ -11,7 +11,7 @@ Paths are relative to the `wp/` folder (§3).
 | `transform/transform.py` | The client's HTML → `source/<version>-<lang>/index.html` | Is every structure it relies on in place: language button, menu, footer, consent box | §5.1 |
 | `transform/extra.css`, `extra.js` | Client requests and fixes | A date and a reason on every block | §5.1 |
 | `theme/tools/strip_comments.py`, `strip-comments.mjs` | Removes comments from HTML, CSS and inline JS | CSS tokens and the JS syntax tree the same before and after | §5.4 |
-| `theme/build.py` | Source → `theme/<theme>/parts/<lang>/head.html`, `body.html`, `parts/fonts.css` | No leftover `assets/` path, fixed site address, unknown `{{XX_…}}` or `<!--` | §5.2, §8 |
+| `theme/build.py` (ships) | Source → `theme/<theme>/parts/<lang>/`, `parts/fonts.css`, `assets/site-<version>/` | No leftover file address, fixed site address, unknown `{{XX_…}}` or `<!--` | §5.2, §8 |
 
 ## Scripts that write to WordPress
 

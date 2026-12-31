@@ -53,6 +53,40 @@ add_action(
 	2
 );
 
+function xx_seo_plugin() {
+	return class_exists( 'RankMath' ) || defined( 'WPSEO_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' );
+}
+
+function xx_meta( $lang, $key ) {
+	$xx_file = get_theme_file_path( 'parts/' . $lang . '/meta.json' );
+	$xx_data = is_readable( $xx_file ) ? json_decode( (string) file_get_contents( $xx_file ), true ) : null;
+	return is_array( $xx_data ) && isset( $xx_data[ $key ] ) && is_string( $xx_data[ $key ] ) ? $xx_data[ $key ] : '';
+}
+
+function xx_attributes( $lang, $tag ) {
+	$xx_value = xx_meta( $lang, $tag );
+	return '' === $xx_value ? '' : ' ' . strtr( $xx_value, xx_placeholders() );
+}
+
+add_filter(
+	'pre_get_document_title',
+	function ( $xx_title ) {
+		$xx_own = '' === $xx_title && ! xx_seo_plugin() && 'site' === xx_page_type() ? xx_meta( xx_lang(), 'title' ) : '';
+		return '' === $xx_own ? $xx_title : esc_html( $xx_own );
+	}
+);
+
+add_action(
+	'wp_head',
+	function () {
+		$xx_own = ! xx_seo_plugin() && 'site' === xx_page_type() ? xx_meta( xx_lang(), 'description' ) : '';
+		if ( '' !== $xx_own ) {
+			echo '<meta name="description" content="' . esc_attr( $xx_own ) . '">' . "\n";
+		}
+	},
+	2
+);
+
 function xx_lang() {
 	$xx_value = function_exists( 'pll_current_language' ) ? pll_current_language( 'slug' ) : '';
 	return in_array( $xx_value, XX_LANGS, true ) ? $xx_value : XX_LANGS[0];
@@ -61,6 +95,9 @@ function xx_lang() {
 function xx_page_type() {
 	if ( is_front_page() ) {
 		return 'site';
+	}
+	if ( is_singular( 'post' ) ) {
+		return 'text';
 	}
 	if ( ! is_page() ) {
 		return '404';
@@ -104,7 +141,18 @@ function xx_part( $lang, $name ) {
 		$xx_html  = xx_apply_sections( $xx_html, $lang );
 		$xx_base += xx_field_values( $lang, $xx_base );
 	}
-	return strtr( $xx_html, $xx_base );
+	return xx_page_links( strtr( $xx_html, $xx_base ) );
+}
+
+function xx_page_links( $html ) {
+	return (string) preg_replace_callback(
+		'~\{\{XX_PAGE:([\w/-]+)\}\}~',
+		function ( $xx_m ) {
+			$xx_page = get_page_by_path( $xx_m[1] );
+			return esc_url( $xx_page && 'publish' === $xx_page->post_status ? get_permalink( $xx_page ) : home_url( '/' . $xx_m[1] . '/' ) );
+		},
+		$html
+	);
 }
 
 add_action(
@@ -212,8 +260,8 @@ function xx_submit( WP_REST_Request $request ) {
 	$xx_mailed  = false;
 	if ( function_exists( 'mail' ) || has_action( 'phpmailer_init' ) ) {
 		$xx_mailed = wp_mail(
-			apply_filters( 'xx_submission_email', 'info@example.com' ),
-			'[Site] ' . $xx_forms[ $xx_form ] . ': ' . $xx_values['name-1'][1],
+			apply_filters( 'xx_submission_email', get_option( 'admin_email' ) ),
+			'[' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) . '] ' . $xx_forms[ $xx_form ] . ': ' . $xx_values['name-1'][1],
 			implode( "\n", $xx_lines ),
 			array( 'Reply-To: ' . $xx_values['email-1'][1] )
 		);
