@@ -54,6 +54,7 @@ add_action(
 );
 
 add_action( 'wp_head', 'xx_child_theme_style', 99 );
+add_filter( 'run_wptexturize', '__return_false' );
 
 add_filter(
 	'body_class',

@@ -17,11 +17,27 @@ Go through the design and write down three lists; show them to the user before t
 - **What grows:** posts, and lists such as dishes, team or events (§23.5).
 - **What the design leaves open:** texts for the 404, the search and the form's messages that you had to write, and contradictions you found. Nothing else is made up (§22).
 
-**The design's own files stay as they are.** Copy its stylesheets, scripts and pictures into `assets/` with their folders, so that relative addresses keep working, and load them in `functions.php` in place of `site.css` and `site.js` (`wp_enqueue_script_module()` for `type="module"`). What only WordPress needs goes into a small stylesheet of its own. Then copy the markup of each page into its template and replace the texts and pictures by the functions in §23.3. Compare design and site at 1440 and 390 px: 0 differing pixels is reachable, because the markup and the CSS are the same.
+**The design's own files stay as they are.** Copy its stylesheets, scripts and pictures into `assets/` with their folders, so that relative addresses keep working, and load them in `functions.php` in place of `site.css` and `site.js` (`wp_enqueue_script_module()` for `type="module"`). What only WordPress needs goes into a small stylesheet of its own. Then turn the markup of each page into its template with `templates.py`:
 
-Three places where WordPress changes the markup:
+```
+python -I wp/theme/templates.py about-main.html wp/theme/<theme>/page-about.php wp/theme/<theme>/content/en.php \
+  --section about --label "About page" --page about --link index.html=home --link blog.html=journal
+```
+
+It keeps the markup character for character, puts `xx_text()`, `xx_attr()` and `xx_url()` where texts, pictures and outside links were, writes them into the content file, and gives every section with an id its show/hide switch. Header and footer go through it with `--no-switch`. Cut the lists out first: where the design has posts, shops or a menu, leave a marker such as `{{POSTS}}` in the piece and put the loop there afterwards.
+
+Compare design and site at 1440 and 390 px: 0 differing pixels is reachable, because the markup and the CSS are the same.
+
+**A design that switches its views with a script** (`#shops`, `#contact`; common in artifacts) becomes pages like this:
+- Each view is one page with its own template, `page-<slug>.php`; header, menu, footer and dialogs go into `header.php` and `footer.php`.
+- Links `#shops` become `xx_page_url( 'shops' )`. A setting the link carried in a `data-` attribute (a category, a floor) moves behind the `#` of the address, so that the client can use it in the menu too: `/shops/#cat-354`.
+- The script loses its router and the parts that wrote pages, posts and menus. What stays has to accept that the other views' elements are not on the page.
+- Lists in the script (shops, posts) become post types (§23.5) and come back to the script as one object from `wp_add_inline_script( …, 'before' )`.
+
+Four places where WordPress changes the page:
 - **The menu** is a list (`<ul class="menu"><li>`). If the design has bare links in its `<nav>`, `nav .menu, nav .menu li { display: contents; }` makes the list invisible to the layout.
 - **The page title** in the admin is the `<h1>`. If the design's menu uses a shorter word, give the menu item its own title in `site.json`.
+- **Quotes and dashes:** WordPress turns `'` into `’` in titles and posts, which changes the width of a line. The theme switches this off (`run_wptexturize`), so texts stay as they are typed.
 - **Links to `#sections`** lead to the full address from other pages and stay a bare `#…` on the home page, as in the design.
 
 ### 23.2 Texts first: `content/<lang>.php`
@@ -137,7 +153,7 @@ $xx_dishes = new WP_Query( array( 'post_type' => 'xx_dish', 'posts_per_page' => 
 </ul>
 ```
 
-In `site.json`: `"types": {"dishes": [{"slug": "…", "title": "…", "excerpt": "…", "menu_order": 1}]}`. With `'public' => false` the entries have no pages of their own; set it to `true` if they should. Tell the client that this list belongs to the theme: under another theme the entries stay in the database but are not shown.
+In `site.json`: `"types": {"dishes": [{"slug": "…", "title": "…", "excerpt": "…", "menu_order": 1}]}`. An entry may also have `"image"`, `"terms"` (a taxonomy with `show_in_rest`) and `"meta"` (fields registered with `register_post_meta()` and `show_in_rest`; the type then needs `custom-fields` in `supports`). A field the client fills in needs a box in the admin (`add_meta_box()`), with a nonce and `current_user_can()` when it is saved. With `'public' => false` the entries have no pages of their own; set it to `true` if they should. Tell the client that this list belongs to the theme: under another theme the entries stay in the database but are not shown.
 
 ### 23.6 Checks before the package
 

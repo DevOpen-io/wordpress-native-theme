@@ -54,7 +54,8 @@ Section numbers (§) are shared by all files; when the text says "see §14.4", f
 | [assets/theme/](assets/theme/) (theme for "as it is"; `common.php`, `customizer.php` and `form.php` serve both ways) | `wp/theme/<theme>/`, by start.py |
 | [assets/pages-theme/](assets/pages-theme/) (theme for "as WordPress pages") | `wp/theme/<theme>/`, by start.py |
 | [scripts/build.py](scripts/build.py) (one HTML page → theme parts, files, fonts), [scripts/fields.py](scripts/fields.py) (its texts and images → Customizer fields) | `wp/theme/` (§5.2, §4.6) |
-| [scripts/fill.py](scripts/fill.py) (pages, posts, menus over REST), [scripts/wp.py](scripts/wp.py) (REST helper) | `wp/theme/` (§23.4) |
+| [scripts/templates.py](scripts/templates.py) (a piece of the design's HTML → WordPress template and content fields) | `wp/theme/` (§23.1) |
+| [scripts/fill.py](scripts/fill.py) (pages, posts, lists, pictures and menus over REST), [scripts/wp.py](scripts/wp.py) (REST helper) | `wp/theme/` (§23.4) |
 | [scripts/preview.py](scripts/preview.py) (local WordPress for the theme or its zip), [scripts/check.mjs](scripts/check.mjs) (looks at every page in a browser), [scripts/fonts.py](scripts/fonts.py) (Google Fonts → files in the theme) | `wp/theme/` (§13.2, §13.8, §8.2) |
 | [scripts/package.py](scripts/package.py) (Windows, Linux, macOS), [scripts/package.sh](scripts/package.sh) (macOS) | `wp/theme/` (§5.3) |
 | [scripts/save-credentials.sh](scripts/save-credentials.sh) | `wp/setup/` |

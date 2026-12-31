@@ -48,7 +48,7 @@ for rel, f in sorted(files.items()):
     if rel.name == "style.css":
         s = s.replace("<Brand>", a.name).replace("<theme>", theme.name)
     (theme / rel).write_text(s, encoding="utf-8", newline="\n")
-tools = ["package.py", "preview.py", "check.mjs", "fonts.py"] + (["fill.py", "wp.py"] if a.pages else ["build.py", "fields.py"])
+tools = ["package.py", "preview.py", "check.mjs", "fonts.py", "fields.py"] + (["templates.py", "fill.py", "wp.py"] if a.pages else ["build.py"])
 for x in tools:
     if not (theme.parent / x).exists():
         shutil.copyfile(SKILL / "scripts" / x, theme.parent / x)
