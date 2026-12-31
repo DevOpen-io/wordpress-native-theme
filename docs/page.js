@@ -138,15 +138,20 @@ html[lang="en"] h1 { line-height: 1.08 }
     }), { rootMargin: '0px 0px -8% 0px' });
     $$('[data-reveal]').forEach((el) => reveal.observe(el));
     const loops = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('paused', !e.isIntersecting)));
-    $$('.split, .tile.wide').forEach((el) => loops.observe(el));
+    $$('.split, .transfer, .tile.wide').forEach((el) => loops.observe(el));
   } else $$('[data-reveal]').forEach((el) => el.classList.add('seen'));
 
-  /* comparison */
-  const compare = $('#compare');
+  /* comparison: it runs by itself; dragging takes over and it starts again a few seconds later */
+  const compare = $('#compare'), transfer = $('.transfer');
+  let resume;
   compare.addEventListener('input', () => {
-    const f = compare.closest('.compare');
-    f.classList.add('held');
-    f.style.setProperty('--pos', compare.value + '%');
+    transfer.classList.add('held');
+    transfer.style.setProperty('--pos', compare.value + '%');
+    clearTimeout(resume);
+    resume = setTimeout(() => {
+      transfer.classList.remove('held');
+      transfer.style.removeProperty('--pos');
+    }, 6000);
   });
 
   /* tabs */

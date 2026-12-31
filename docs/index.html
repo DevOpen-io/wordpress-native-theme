@@ -52,15 +52,101 @@
 <section class="same wrap" id="same">
   <div class="intro">
     <h2 data-reveal>Can you spot the difference?</h2>
-    <p data-reveal style="--i:1">Plain HTML on the left, WordPress on the right. Drag the handle all you like: in two shots taken 1440 pixels wide, not one pixel differs.</p>
+    <p data-reveal style="--i:1">The strip running across is the page’s own HTML. What it leaves behind is WordPress. In two shots taken 1440 pixels wide, not one pixel differs. Drag it yourself.</p>
   </div>
-  <figure class="compare" data-reveal style="--i:2">
-    <img src="images/html.webp" width="1440" height="919" loading="lazy" decoding="async" alt="Sample studio page opened as a plain HTML file: a large heading on the left, a bowl with a flower pattern on the right.">
-    <img class="wp" src="images/wordpress.webp" width="1440" height="919" loading="lazy" decoding="async" alt="The same page printed by the WordPress theme; it looks the same.">
-    <input type="range" id="compare" min="0" max="100" value="50" step="1" aria-label="Slide between the HTML and the WordPress shot">
-    <span class="handle" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-  </figure>
-  <div class="compare-notes"><span class="chip">HTML</span><p>Shot on a local WordPress. The bowl dates from 1750–1780, Rijksmuseum collection, CC0.</p><span class="chip right">WordPress</span></div>
+  <div class="transfer" data-reveal style="--i:2">
+    <figure class="compare">
+      <img src="images/html.webp" width="1440" height="919" loading="lazy" decoding="async" alt="The DevOpen home page opened as a plain HTML file: a large heading on the left, a terminal window on the right.">
+      <img class="wp" src="images/wordpress.webp" width="1440" height="919" loading="lazy" decoding="async" alt="The same page printed by the WordPress theme; it looks the same.">
+      <pre class="xray" aria-hidden="true"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;DevOpen&lt;/title&gt;
+&lt;meta name="description" content="Open source software collective."&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;!-- home page, first screen --&gt;
+&lt;style&gt;
+@font-face { font-family: Fraunces; font-weight: 100 900; src: url(assets/fonts/fraunces.woff2) format("woff2") }
+@font-face { font-family: Grotesk; font-weight: 300 700; src: url(assets/fonts/spacegrotesk.woff2) format("woff2") }
+@font-face { font-family: Inter; font-weight: 100 900; src: url(assets/fonts/inter.woff2) format("woff2") }
+@font-face { font-family: Mono; font-weight: 100 800; src: url(assets/fonts/jetbrainsmono.woff2) format("woff2") }
+:root { --bg: #17101a; --panel: #1f1e33; --ink: #fbf7ef; --soft: #a9a6bc; --red: #ff6a4d; --line: rgba(255, 255, 255, .08) }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--soft); font: 400 18px/1.6 Inter, Arial, sans-serif }
+.page { position: relative; height: 919px; overflow: hidden }
+a { color: inherit; text-decoration: none }
+.dust { position: absolute; left: 0; top: 0; width: 1440px; height: 919px }
+.bar { position: relative; display: flex; align-items: center; height: 73px; padding: 0 140px; background: #1a192c; font: 700 14px/1 Grotesk }
+.logo { display: flex; align-items: center; gap: 10px; font: 900 23px/1 Fraunces; color: var(--ink) }
+.logo img { width: 32px; height: 32px }
+.bar nav { display: flex; gap: 22px; margin: 0 auto; padding-left: 60px }
+.btn { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); font: 500 14px/1 Inter }
+.lang { font: 700 13px/1 Mono; margin-right: 10px }
+.hero { position: absolute; left: 140px; top: 176px; width: 600px }
+.kicker { margin: 0; font: 400 13px/1.5 Mono; letter-spacing: .12em; text-transform: uppercase }
+.kicker b { color: var(--ink) } .kicker i { color: var(--red); font-style: normal }
+h1 { margin: 18px 0 24px; font: 700 80px/1.1 Grotesk; letter-spacing: -.015em; color: var(--ink) }
+h1 em { display: inline-block; line-height: .98; font-style: normal; color: var(--red); border-bottom: 6px solid #ff8a1e }
+.hero p strong { font-weight: 500; color: var(--ink) }
+.go { height: 52px; border: 0; padding: 0 26px; background: linear-gradient(135deg, #ff4d2e, #ffb000); color: #1b1a2e; margin-right: 10px }
+.hero .btn { height: 52px; font-size: 15px }
+.stats { display: flex; gap: 0; margin: 38px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line) }
+.stats div { padding: 0 34px 0 0; margin-right: 34px; border-right: 1px solid var(--line) } .stats div:last-child { border: 0 }
+.stats dt { font: 500 36px/1 Mono; color: var(--ink) } .stats dd { margin: 10px 0 0; font: 400 12px/1.4 Mono; letter-spacing: .06em; text-transform: uppercase }
+.zsh { position: absolute; left: 800px; top: 226px; width: 500px; border: 1px solid var(--line); border-radius: 16px; background: #26253c; overflow: hidden; font: 400 15px/2 Mono }
+.zsh header { padding: 8px 22px; border-bottom: 1px solid var(--line); font-size: 13px } .zsh p { margin: 0; padding: 0 22px }
+.zsh p:first-of-type { padding-top: 14px } .zsh p:last-of-type { padding-bottom: 20px }
+.zsh i { font-style: normal; color: var(--red) } .zsh b { font-weight: 500; color: var(--ink) }
+.belt { position: absolute; left: -30px; top: 806px; width: 1520px; height: 120px; display: flex; align-items: center; gap: 34px; padding-left: 60px; transform: rotate(-1.4deg); background: #1f1e33; border-top: 1px solid var(--line); font: 700 40px/1 Grotesk; color: var(--ink); white-space: nowrap; text-transform: uppercase }
+.belt i { font-style: normal; color: var(--red) } .belt s { text-decoration: none; color: transparent; -webkit-text-stroke: 1px var(--soft) }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="page"&gt;
+&lt;img class="dust" src="assets/photos/dust.webp" alt="" width="1440" height="919"&gt;
+&lt;header class="bar"&gt;
+  &lt;a class="logo" href="#home"&gt;&lt;img src="assets/logos/devopen.webp" alt="" width="32" height="32"&gt;DevOpen&lt;/a&gt;
+  &lt;nav&gt;&lt;a href="#projects"&gt;Projects&lt;/a&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;a href="#blog"&gt;Blog&lt;/a&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/nav&gt;
+  &lt;a class="btn lang" href="#tr"&gt;EN / TR&lt;/a&gt;
+  &lt;a class="btn" href="#github"&gt;GitHub&lt;/a&gt;
+&lt;/header&gt;
+&lt;main class="hero" id="home"&gt;
+  &lt;p class="kicker"&gt;&lt;b&gt;DevOpen&lt;/b&gt; &lt;i&gt;//&lt;/i&gt; Open source collective&lt;/p&gt;
+  &lt;h1&gt;&lt;em&gt;Building&lt;/em&gt; in&lt;br&gt;the open.&lt;/h1&gt;
+  &lt;p&gt;An Istanbul software collective making &lt;strong&gt;free, carefully built tools&lt;/strong&gt; for the Flutter ecosystem. No algorithms, no tracking, no lock-in.&lt;/p&gt;
+  &lt;a class="btn go" href="#projects"&gt;Explore projects →&lt;/a&gt;&lt;a class="btn" href="#github"&gt;GitHub&lt;/a&gt;
+  &lt;dl class="stats"&gt;
+    &lt;div&gt;&lt;dt&gt;15&lt;/dt&gt;&lt;dd&gt;Public repos&lt;/dd&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;dt&gt;128&lt;/dt&gt;&lt;dd&gt;Releases&lt;/dd&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;dt&gt;5&lt;/dt&gt;&lt;dd&gt;Platforms&lt;/dd&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;dt&gt;2&lt;/dt&gt;&lt;dd&gt;Founders&lt;/dd&gt;&lt;/div&gt;
+  &lt;/dl&gt;
+&lt;/main&gt;
+&lt;aside class="zsh"&gt;
+  &lt;header&gt;devopen ~ zsh&lt;/header&gt;
+  &lt;p&gt;&lt;i&gt;devopen ~ $&lt;/i&gt; &lt;b&gt;whoami&lt;/b&gt;&lt;/p&gt;
+  &lt;p&gt;open source software collective · istanbul&lt;/p&gt;
+  &lt;p&gt;&lt;i&gt;devopen ~ $&lt;/i&gt; &lt;b&gt;ls projects/&lt;/b&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;dondurma&lt;/b&gt;&amp;nbsp; &lt;b&gt;subara&lt;/b&gt;&amp;nbsp; &lt;b&gt;macmaid&lt;/b&gt;&amp;nbsp; +12&lt;/p&gt;
+  &lt;p&gt;&lt;i&gt;devopen ~ $&lt;/i&gt; &lt;b&gt;cat philosophy.md&lt;/b&gt;&lt;/p&gt;
+  &lt;p&gt;no algorithms, no tracking, MIT licensed&lt;/p&gt;
+  &lt;p&gt;&lt;i&gt;devopen ~ $&lt;/i&gt; &lt;b&gt;flutter run -d all&lt;/b&gt;&lt;/p&gt;
+  &lt;p&gt;5 platforms · built in the open&lt;/p&gt;
+&lt;/aside&gt;
+&lt;div class="belt" aria-hidden="true"&gt;Flutter &lt;i&gt;✷&lt;/i&gt; &lt;s&gt;Dart&lt;/s&gt; &lt;i&gt;✷&lt;/i&gt; Istanbul &lt;i&gt;✷&lt;/i&gt; MIT &lt;i&gt;✷&lt;/i&gt; &lt;s&gt;Rust&lt;/s&gt; &lt;i&gt;✷&lt;/i&gt; Open source &lt;i&gt;✷&lt;/i&gt; Flutter&lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <span class="edge edge-wp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg></span>
+      <span class="edge edge-html" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span>
+      <span class="stamp stamp-html" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span>
+      <span class="stamp stamp-wp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg></span>
+      <input type="range" id="compare" min="0" max="100" value="50" step="1" aria-label="Move the strip between the HTML and the WordPress shot">
+    </figure>
+    <div class="route" aria-hidden="true"><span class="chip from"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>HTML</span><span class="rail"><i></i></span><span class="chip to"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg>WordPress</span></div>
+  </div>
+  <p class="tool-note">Shot on a local WordPress. The sample is the first screen of devopen.io, written as one HTML file.</p>
 </section>
 
 <section class="try wrap" id="try">
