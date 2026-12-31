@@ -163,7 +163,7 @@ def main(argv=None):
             k, n = f"{base}-{n}", n + 1
         seen.add(k)
         first = next(iter(x["headings"].values()), [])
-        name = re.sub(r"\s+", " ", " ".join(first)).strip() or x["aria"] or REGION[x["tag"]]
+        name = re.sub(r"\s+", " ", " ".join(first)).strip() or x["aria"] or (f"{REGION[x['tag']]}: {x['id']}" if x["tag"] in ("section", "article", "aside") and x["id"] != x["tag"] else REGION[x["tag"]])
         sections.append({"id": k, "name": name, "toggle": True, "anchors": [i for i in x["ids"] if i in targets]})
     general = {"id": "general", "name": "General", "toggle": False, "anchors": []}
 

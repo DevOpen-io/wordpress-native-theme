@@ -86,12 +86,27 @@ function xx_field_values( $lang, $base ) {
 	return $xx_out;
 }
 
+function xx_symbols( $svg, $lang ) {
+	$xx_file = get_theme_file_path( 'parts/' . $lang . '/body.html' );
+	if ( ! preg_match_all( '/<use\b[^>]*href="#([\w-]+)"/', $svg, $xx_m ) || ! is_readable( $xx_file ) ) {
+		return '';
+	}
+	$xx_body = (string) file_get_contents( $xx_file );
+	$xx_out  = '';
+	foreach ( array_unique( $xx_m[1] ) as $xx_id ) {
+		if ( preg_match( '~<symbol\b[^>]*\sid="' . preg_quote( $xx_id, '~' ) . '".*?</symbol>~s', $xx_body, $xx_symbol ) ) {
+			$xx_out .= $xx_symbol[0];
+		}
+	}
+	return '' === $xx_out ? '' : '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' . $xx_out . '</svg>';
+}
+
 function xx_logo_html() {
 	$xx_lang = xx_lang();
 	foreach ( xx_fields( $xx_lang )['fields'] as $xx_k => $xx_field ) {
 		if ( 'Logo' === $xx_field['label'] ) {
 			$xx_value = preg_replace( '~<!--/?xx[^>]*-->~', '', xx_field_values( $xx_lang, xx_placeholders() )[ '{{XX_F:' . $xx_k . '}}' ] );
-			return 'svg' === $xx_field['type'] ? $xx_value : '<img src="' . $xx_value . '" alt="">';
+			return 'svg' === $xx_field['type'] ? xx_symbols( $xx_value, $xx_lang ) . $xx_value : '<img src="' . $xx_value . '" alt="">';
 		}
 	}
 	return esc_html( get_bloginfo( 'name' ) );
