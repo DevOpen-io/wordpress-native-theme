@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your HTML, now WordPress: the wordpress-native-theme skill</title>
-<meta name="description" content="A Claude skill that takes a finished HTML design to WordPress without rebuilding it in a page builder.">
+<meta name="description" content="A Claude skill that takes a finished HTML design to WordPress, exactly as it is or as real pages, posts and menus. No page builder.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -33,7 +33,7 @@
 <section class="hero wrap">
   <div class="hero-text">
     <h1 class="lines"><span class="line"><span data-line>Your HTML,</span></span> <span class="line"><span data-line style="--i:1">now WordPress.</span></span></h1>
-    <p class="lead" data-rise style="--i:3">The design is finished and signed off. This Claude skill takes it to WordPress as it is, so nobody has to rebuild it in a page builder.</p>
+    <p class="lead" data-rise style="--i:3">The design is signed off. This Claude skill puts it on WordPress as it is, or as pages your client can run. No page builder.</p>
     <p class="actions" data-rise style="--i:4"><a class="btn" href="#install">Get the skill</a><a class="btn btn-2" href="#try">Try your own HTML</a></p>
   </div>
   <div class="split" data-ui role="img" aria-label="The page splits in two: the dot is head.html, the letter D is body.html.">
@@ -181,7 +181,7 @@ h1 em { display: inline-block; line-height: .98; font-style: normal; color: var(
       <p><strong>The file you were given stays put.</strong> Nobody edits the client’s HTML by hand. Changes collect in a script of their own, so when a new version lands tomorrow the same steps run on top of it.</p>
     </div>
     <div class="step" data-step="parts" data-reveal>
-      <p><strong>Then the page comes apart.</strong> Styles go to head.html, the page itself to body.html. The theme prints both without touching them. Rank Math looks after titles, Polylang after languages.</p>
+      <p><strong>Then you pick the way.</strong> As it is, the theme prints the design on one page, untouched. As WordPress pages, every page, post and menu turns up in the admin and your client takes it from there.</p>
     </div>
     <div class="step" data-step="test" data-reveal>
       <p><strong>The first run is on your own machine.</strong> Playground opens a real WordPress without installing PHP. That’s where you check the home page, the 404 and the form. If something is going to break, let it break there.</p>
@@ -283,11 +283,11 @@ h1 em { display: inline-block; line-height: .98; font-style: normal; color: var(
   <h2 data-reveal>Before you install.</h2>
   <div class="faq-list">
     <details name="faq" open data-reveal><summary>Who is it not for?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg></summary><p>If your client will add sections and arrange the layout themselves, this will wear them out; a page builder or a block theme suits them better. Here, changing the layout takes code, a build and an upload.</p></details>
-    <details name="faq" data-reveal><summary>Can texts be changed in the admin?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg></summary><p>They can. Open Appearance → Customize and click a text, an image or the logo in the preview; its field opens. You can hide the sections you don’t want there too.</p></details>
+    <details name="faq" data-reveal><summary>Can texts be changed in the admin?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg></summary><p>They can. Open Appearance → Customize and click a text, an image or the logo in the preview; its field opens. You can hide the sections you don’t want there too. Posts, plain pages and menus are edited where WordPress always keeps them.</p></details>
     <details name="faq" data-reveal><summary>Which plugins does it need?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg></summary><p>Rank Math and Forminator, plus Polylang if the site has two languages. LiteSpeed Cache is covered for caching. If one of them goes down the site stays up; only its own job stops.</p></details>
     <details name="faq" data-reveal><summary>Can I move a live Elementor site?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg></summary><p>The route, the order and the way back are written down. We’ve moved two sites locally, but not a live one yet. Don’t start without a backup.</p></details>
-    <details name="faq" data-reveal><summary>Does it do a blog, or a few pages?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg></summary><p>Yes. We tried it locally on two sites, one with five pages and one with six. For a product catalogue, pick another way.</p></details>
-    <details name="faq" data-reveal><summary>What’s in the package?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg></summary><p>A starter theme, the Customizer panel, the scripts that build and package a page, and twelve reference files. Claude writes whatever your design needs on top.</p></details>
+    <details name="faq" data-reveal><summary>One page, or real WordPress pages?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg></summary><p>Your call. As it is, you upload a zip and nobody needs a login. As pages, Claude also needs a REST login (an application password) to set up the pages, posts and menus. We’ve done that on a live site with 14 pages, six posts and 133 shops. For a product catalogue, pick another way.</p></details>
+    <details name="faq" data-reveal><summary>What’s in the package?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg></summary><p>Two starter themes, the Customizer panel, scripts that build, preview, check and package a site, and thirteen reference files. Claude writes whatever your design needs on top.</p></details>
   </div>
 </section>
 
