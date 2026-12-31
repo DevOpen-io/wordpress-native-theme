@@ -15,7 +15,7 @@
 | The Turkish home page is `/tr/ana-sayfa/` | Polylang `redirect_lang` is off | Turn it on, delete `pll_languages_list` and `rewrite_rules` (§6.1) |
 | The language setting changed but the addresses are old, 301 loop | Polylang's language list cache | Delete `pll_languages_list` |
 | Rank Math prints no titles or sitemap | The wizard was not completed (`is_configured` false) | The three flag options (§7) |
-| The path appears twice in the home page canonical | Rank Math + Polylang home page handling | The canonical filter in the theme (`assets/theme/functions.php`) |
+| The path appears twice in the home page canonical | Rank Math + Polylang home page handling | The canonical filter in the theme (`common.php`) |
 | REST suddenly answers 401 | The host changed the administrator's username | `setup/save-username.sh` |
 | The theme cannot be written over REST, no editor in the admin | A security measure (rightly so) | Upload a zip; the goal is SSH (§14) |
 | A valid form is rejected on a cached page | The nonce went stale | An endpoint without nonce or cookies + field validation + a limit (§9) |

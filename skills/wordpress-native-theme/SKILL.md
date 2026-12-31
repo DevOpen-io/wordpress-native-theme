@@ -1,20 +1,39 @@
 ---
 name: wordpress-native-theme
-description: Use when publishing a finished HTML design (single-file site, artifact or ChatGPT export, designer package) on WordPress as a small custom PHP theme without a page builder. Also use for migrating an Elementor site to a native theme, a bilingual site with Polylang, Rank Math canonical problems, a form wired to a theme REST endpoint and Forminator, a full-screen hero video, PageSpeed NO_LCP, LiteSpeed cache, making a coded theme's texts, images and sections editable in the Customizer, testing a theme in Playground, and theme packaging or rollback - even if the user only says "move this HTML to WordPress".
+description: Use when someone wants a native WordPress theme (small custom PHP theme, no page builder) from a finished design - an HTML file, Claude artifact, ChatGPT export or designer package to put on WordPress - or from an Elementor site to migrate. Also use for creating pages, posts and menus over the WordPress REST API, a bilingual site with Polylang, Rank Math canonical problems, a form wired to a theme REST endpoint and Forminator, a full-screen hero video, PageSpeed NO_LCP, LiteSpeed cache, making a coded theme's texts, images and sections editable in the Customizer, testing a theme in Playground, and theme packaging or rollback - even if the user only says "move this HTML to WordPress".
 ---
 
-# Native PHP theme for WordPress
+# Native WordPress themes
 
-Moves a finished HTML design to WordPress as it is: the design is built into theme parts, the theme prints them, and language, SEO and form storage are left to plugins. The design is not rewritten and the source file is not touched.
+Turns a finished design into a small custom PHP theme, without a page builder. Language, SEO and form storage are left to plugins, and the client edits texts, pictures and sections in the Customizer.
+
+## Two ways
+
+| | **As it is** | **As WordPress pages** |
+|---|---|---|
+| What it does | Prints the design exactly, from one HTML file | Rebuilds the design in WordPress templates |
+| Pages, posts, menus | The design is the home page; its views (`#shop`, `#blog`) are not in the admin's page list | Every page is a WordPress page, posts are posts, the menu is a WordPress menu; the client adds more without a new release |
+| Login to the site | **None needed:** the result is a zip the user uploads | **REST login needed** (application password): the agent creates pages, posts and menus with `fill.py`; the user uploads the zip |
+| Read | the rest of this file, then [workflows.md](references/workflows.md) §19 | [writing-the-theme.md](references/writing-the-theme.md) §23 |
+
+**Which one:**
+- The user named the way → that one.
+- The design is a single page and the user did not say → as it is.
+- It has several pages or views, a blog or a list that will grow, and the user did not say → ask in one sentence: "Exactly as designed, in one page and without a login, or as real pages you can manage in WordPress, for which I need a REST login?"
+
+Both start from a finished design. This skill does not design: if there is none, say so and ask for one (an HTML file, an artifact, a designer's package).
+
+In the second way the design is the model: its look is carried over into templates and compared by eye and by measuring, not byte for byte. If the user cannot give a login, the second way still works: the client creates the pages by hand, with the steps in §23.4.
 
 ## Where to start
 
 | Job | Read |
 |---|---|
-| New site from scratch | [workflows.md](references/workflows.md) §19, then the others as you reach them |
+| Pages and a blog the client manages | [writing-the-theme.md](references/writing-the-theme.md) §23 |
+| A finished design goes to WordPress as it is | [workflows.md](references/workflows.md) §19, then the others as you reach them |
 | The client sent a new version of the design | [workflows.md](references/workflows.md) §17 |
 | Migrating an existing Elementor site | [migrating-from-elementor.md](references/migrating-from-elementor.md) §20 |
-| Several pages or a blog | [multi-page-sites.md](references/multi-page-sites.md) §21 |
+| A finished design with several HTML pages, printed exactly | [multi-page-sites.md](references/multi-page-sites.md) §21 |
 | Folder layout, theme files, build, Customizer fields | [theme-and-build.md](references/theme-and-build.md) §3–5 |
 | Polylang, Rank Math | [languages-and-seo.md](references/languages-and-seo.md) §6–7 |
 | Images, fonts, hero video | [media-and-video.md](references/media-and-video.md) §8 |
@@ -31,30 +50,31 @@ Section numbers (§) are shared by all files; when the text says "see §14.4", f
 
 | File | Place in the project |
 |---|---|
-| [assets/theme/](assets/theme/) (`functions.php`, `customizer.php`, `index.php`, `text-page.php`, `style.css`, `assets/customizer-*.js`) | `wp/theme/<theme>/` |
-| [scripts/rename.py](scripts/rename.py) (gives the theme its own prefix) | `wp/theme/` |
-| [scripts/build.py](scripts/build.py) (one HTML page → theme parts, files, fonts) | `wp/theme/` (§5.2) |
-| [scripts/fields.py](scripts/fields.py) (turns texts and images into Customizer fields; build.py runs it) | `wp/theme/` (§4.6) |
-| [scripts/package.sh](scripts/package.sh) (macOS), [scripts/package.py](scripts/package.py) (Windows, Linux) | `wp/theme/` (§5.3) |
-| [scripts/wp.py](scripts/wp.py), [scripts/save-credentials.sh](scripts/save-credentials.sh) | `wp/setup/` |
+| [scripts/start.py](scripts/start.py) (sets a theme up: files, prefix, name, languages; copies the scripts below beside it) | run from the skill |
+| [assets/theme/](assets/theme/) (theme for "as it is"; `common.php`, `customizer.php` and `form.php` serve both ways) | `wp/theme/<theme>/`, by start.py |
+| [assets/pages-theme/](assets/pages-theme/) (theme for "as WordPress pages") | `wp/theme/<theme>/`, by start.py |
+| [scripts/build.py](scripts/build.py) (one HTML page → theme parts, files, fonts), [scripts/fields.py](scripts/fields.py) (its texts and images → Customizer fields) | `wp/theme/` (§5.2, §4.6) |
+| [scripts/fill.py](scripts/fill.py) (pages, posts, menus over REST), [scripts/wp.py](scripts/wp.py) (REST helper) | `wp/theme/` (§23.4) |
+| [scripts/preview.py](scripts/preview.py) (local WordPress for the theme or its zip), [scripts/check.mjs](scripts/check.mjs) (looks at every page in a browser), [scripts/fonts.py](scripts/fonts.py) (Google Fonts → files in the theme) | `wp/theme/` (§13.2, §13.8, §8.2) |
+| [scripts/package.py](scripts/package.py) (Windows, Linux, macOS), [scripts/package.sh](scripts/package.sh) (macOS) | `wp/theme/` (§5.3) |
+| [scripts/save-credentials.sh](scripts/save-credentials.sh) | `wp/setup/` |
 
-From a finished single page to a theme package, in this order (`<skill>` is this skill's folder; copy `package.py` to `wp/theme/` first):
+From a finished single page to a theme package (`<skill>` is this skill's folder):
 
 ```
-cp -r <skill>/assets/theme wp/theme/<theme>          then fill in style.css (name, author, version)
-python -I <skill>/scripts/rename.py wp/theme/<theme> ab           two letters for the brand
-python -I <skill>/scripts/build.py <page.html> wp/theme/<theme>   head, body, files, fonts, Customizer fields
-python -I wp/theme/package.py <theme>                             <theme>-<version>.zip
+python -I <skill>/scripts/start.py wp/theme/<theme> --prefix ab --name "Brand" [--langs en,tr] [--no-form]
+python -I wp/theme/build.py <page.html> wp/theme/<theme>     head, body, files, fonts, Customizer fields
+python -I wp/theme/preview.py wp/theme/<theme>               prints the command that starts a local WordPress
+python -I wp/theme/package.py <theme>                        <theme>-<version>.zip
 ```
 
-`build.py` stops where the page would break on the site and prints `CHECK` lines for what a person has to decide; go through all of them. After renaming, set by hand:
+`build.py` stops where the page would break on the site and prints `CHECK` lines for what a person has to decide; go through all of them. Then set by hand:
 
-- **`functions.php`:** the `XX_LANGS` constant (a single value on a one-language site; the `{{XX_EN}}` / `{{XX_TR}}` lines can stay, they are only used if a part asks for them), the form names and the option lists. Remove fields the design's form does not have from both the validation and the saved values (§9). Notifications go to the site administrator's address; for another recipient use the `xx_submission_email` filter.
-- **No form in the design:** delete the REST route, the functions `xx_rate_limit`, `xx_submit` and `xx_forminator_form`, and the `{{XX_REST}}` line in `xx_placeholders()`, so that no unused endpoint stays open.
-- **`text-page.php`:** the colours and the typeface in its `<style>`. The logo comes from the design's header on its own, or the site name if there is none.
-- **A language other than TR/EN, or a third one:** `XX_LANGS` is not enough; also adapt the `{{XX_EN}}` / `{{XX_TR}}` lines in `xx_placeholders()` and the `$xx_tr` texts in `text-page.php`.
+- **`form.php`:** the `XX_FORMS` list, one entry per form with exactly the fields the design has (§9). Notifications go to the site administrator's address; for another recipient use the `xx_submission_email` filter. If the design has no form, start with `--no-form`, so that no unused endpoint stays open.
+- **`text-page.php`:** the colours and the typeface in its `<style>`, and a row in `$xx_table` for a language other than English and Turkish. The logo comes from the design's header on its own, or the site name if there is none.
+- **`screenshot.jpg`** in the theme folder: the home page at 1200 × 900. Without it the theme is an empty card under Appearance → Themes.
 
-**The shipped theme is for one page** (in one or two languages) plus plain text pages. Posts and other pages open in the look of `text-page.php`; a designed blog, a post list or several designed pages need the project code described in §21.
+**This theme is for one page** (in one or several languages) plus plain text pages. Posts and other pages open in the look of `text-page.php`.
 
 The other scripts named in the text (`transform.py`, `media.py`, `health.py`…) **do not ship with this skill**. Every design's HTML is different, so they are written per project; [script-contracts.md](references/script-contracts.md) says what each must do. A one-language page that needs no change can go straight to `build.py`.
 
@@ -81,7 +101,7 @@ Versions (December 2026): WordPress 6.x (the theme needs at least 6.5 and PHP 8.
 
 ## §1. When this route, and when not
 
-**Rule:** if the design is finished and must be kept exactly, and its content changes rarely, use a custom theme; if the client will build page layouts in the admin, use a page builder or a block theme.
+**Rule:** if the look is designed once and the client works with content (texts, pictures, pages, posts, menus), use a custom theme; if the client will build page layouts in the admin, use a page builder or a block theme.
 
 | Situation | Custom theme | Elementor / block theme |
 |---|---|---|
@@ -90,11 +110,11 @@ Versions (December 2026): WordPress 6.x (the theme needs at least 6.5 and PHP 8.
 | Few plugins, small attack surface | Good fit | Builder + its plugins |
 | The client will change text, images or links | Good fit: in the Customizer, by clicking in the preview; sections can be hidden too (§4.6) | Good fit |
 | The client will add sections or change the layout | Not a fit: code + build + upload | Good fit |
-| Blog, many pages, products | Blog and a few pages with the setup in §21 (tried locally; its code is written per project); not a product catalogue | Good fit (ACF, WooCommerce) |
+| Blog, many pages, products | Blog and pages: good fit as WordPress pages (§23); not a product catalogue | Good fit (ACF, WooCommerce) |
 
-**Say the cost plainly:** only existing texts, images and outbound links change in the admin, and sections can be hidden (§4.6). Layout, colour or a new section is worked into the source, built, uploaded as a theme package, and the cache is cleared. Plain text pages such as the legal ones can be edited in the admin (see §10). Collect small changes and ship them in one release; uploading a package for every little thing is tiring and adds risk on a busy site (see §14).
+**Say the cost plainly:** as it is, only existing texts, images and outbound links change in the admin, and sections can be hidden (§4.6); as WordPress pages, the client also adds pages, posts and menu items. Layout, colour or a new section is worked into the source, built, uploaded as a theme package, and the cache is cleared. Plain text pages such as the legal ones can be edited in the admin (see §10). Collect small changes and ship them in one release; uploading a package for every little thing is tiring and adds risk on a busy site (see §14).
 
-## §2. Architecture
+## §2. Architecture of "as it is"
 
 ```
 the client's HTML (untouched)
@@ -108,7 +128,7 @@ theme/<theme>/parts/<lang>/head.html + body.html
    │  theme/fields.py          Customizer fields (build.py runs it at the end)
    │  theme/package.py|sh      <theme>-<version>.zip
    ▼
-WordPress: index.php prints the parts on the front page, functions.php fills the placeholders
+WordPress: index.php prints the parts on the front page, common.php fills the placeholders
 ```
 
 Principles:
@@ -122,6 +142,7 @@ Principles:
 ## §22. Working rules
 
 - **PROJECT.md is the single source.** For every release: date, request, difference, check results, what was seen live. A new session reads it first.
+- **Say what a login is for** before asking for one, and never ask when the way does not need it.
 - **Do not touch the client's file.** A change is a script step that checks the structure it relies on.
 - **Do not change the client's wording.** Contradictions and open approvals go back as a list; nothing is made up.
 - **Anything that touches the live site needs approval:** installing plugins, running snippets, publishing pages, test submissions.

@@ -14,7 +14,9 @@
 10. Lint + Playground → raise the version → package → upload → health check.
 11. Texts waiting for the client's approval (visitor numbers, slogan, address) go through untouched and are listed in PROJECT.md.
 
-## §19. A new project from scratch: the order
+## §19. A new project with a finished design: the order
+
+For a design that becomes WordPress pages see §23; steps 2–4 and 9–14 are the same there. For a single page that needs only the zip, steps 3–6 fall away: no login is needed.
 
 1. **Folder and PROJECT.md** (§3). The client's package in `source/<version>/`, `current.json`.
 2. **WordPress** first in a subfolder or a test subdomain, closed to search engines. Moved to the main domain later (§15.3) **[Tested]**.

@@ -14,7 +14,7 @@
     transform/  transform.py, extra.css, extra.js, old/   (copies of additions that were removed)
     setup/      wp.py (REST), media.py, media.json, media-video.json, snippet.py, php/ (one-off snippets),
                 save-credentials.sh, save-username.sh
-    theme/      <theme>/ (the theme), rename.py, build.py, fields.py, package.py|sh, tools/ (strip_comments.py), <theme>-<version>.zip
+    theme/      <theme>/ (the theme), build.py, fields.py, fonts.py, preview.py, package.py|sh, tools/ (strip_comments.py), <theme>-<version>.zip
     pages/      legal page texts (*.html) + upload.py
     video/      encoding tools and source films
     .tests/     measurement and health scripts, speed/, playground/
@@ -22,14 +22,18 @@
 
 `current.json` is the only thing that changes: when the client sends a new version only this file is updated, and `transform.py`, `media.py`, `build.py` and the tests read the new package **[Tested]**.
 
-## §4. Theme files
+## §4. Theme files of "as it is"
 
-The theme is five files, two small scripts and a folder of parts. The full code is in the skill's `assets/theme/` folder.
+This section and §5 are about the theme that prints a finished design. The theme written in templates is in §23; `common.php`, `customizer.php` and `form.php` are the same in both.
+
+The theme is seven files, two small scripts and a folder of parts. `start.py` sets it up. The full code is in the skill's `assets/theme/` folder.
 
 | File | Job |
 |---|---|
 | `style.css` | Only the header WordPress requires (Theme Name, Version, Text Domain…). No styles. The package script reads the version from here |
-| `functions.php` | Head cleanup, language, page type, printing parts, form endpoint, Rank Math fix |
+| `functions.php` | The languages, page type, printing parts, removal of the block styles |
+| `common.php` | Head cleanup, language, addresses, placeholders, title and description without an SEO plugin, Rank Math fix |
+| `form.php` | The list of forms and the endpoint (§9) |
 | `customizer.php`, `assets/customizer-*.js` | Text, image and link fields in the Customizer, live preview (§4.6) |
 | `index.php` | The one template: prints the parts on the front page, hands every other address to `text-page.php` |
 | `text-page.php` | Plain text pages (privacy, cookies) and the 404, in the site's typeface and colours |
@@ -40,7 +44,7 @@ The theme is five files, two small scripts and a folder of parts. The full code 
 
 Author holds the brand's name; no agency signature in the delivery. The version goes up with every package. The version is kept only here.
 
-### 4.2 functions.php: head cleanup [Tested]
+### 4.2 Head cleanup [Tested]
 
 The design uses no blocks, so the styles and scripts WordPress adds to the front end are removed: block library, global styles, classic theme styles, SVG filters, the emoji script, the `auto-sizes` CSS, the version tag (`wp_generator`). The Polylang language switcher and Safe SVG styles go too. What remains is the design's own CSS, the SEO plugin's tags and a few links WordPress prints itself (REST address, RSD, shortlink, the `robots` tag); they draw nothing and are left in place.
 
@@ -55,7 +59,7 @@ Two small but important fixes:
 | Placeholder | Value | Why |
 |---|---|---|
 | `{{XX_UPLOADS}}` | `wp_get_upload_dir()['baseurl']` | Media addresses stay right when the site moves |
-| `{{XX_EN}}`, `{{XX_TR}}` | `pll_home_url('en' / 'tr')` | Language buttons go to the real language address |
+| `{{XX_EN}}`, `{{XX_TR}}`… | `xx_home( 'en' )`, `xx_home( 'tr' )`: one for every language in `XX_LANGS` | Language buttons go to the real language address |
 | `{{XX_REST}}` | `rest_url('xx/v1/submit')` | Form endpoint |
 | `{{XX_THEME}}` | `get_template_directory_uri()` | Files and fonts inside the theme. Points at the parent theme even when a child theme is active; with two themes side by side each points at its own folder |
 | `{{XX_PAGE:slug}}` | The address of the published page with that slug; `/slug/` if there is none yet | Links to the legal pages. With Polylang each language has its own slug, and the address comes out with the language path **[Tested: Playground]** |
@@ -113,7 +117,7 @@ Reads the client's file and writes `source/<version>-<lang>/index.html` per lang
 **An artifact read from its claude.ai address** needs three things first **[Tested: live, a 9-view page with film and scroll animations]**:
 - The served file starts with claude.ai's own frame code, up to `<!-- /frame-runtime -->`; it does not belong to the design. The design starts at its `<title>`.
 - Right before it stands the frame's base style (`[hidden] { display: none !important }`, `body { margin: 0 }`, `img { max-width: 100% }`…). The page was made on top of it: put this `<style>` in front of the design, or hidden views show and spacing changes.
-- Files the design asks for lie under the same address. Collect their names from the script's data as well, not only from the markup. If the script puts addresses together (`` `i/${name}.jpg` ``), give each of them `{{XX_THEME}}/assets/site-<version>/` in front and name the folders with `--include`.
+- Files the design asks for lie under the same address. Collect their names from the script's data as well, not only from the markup. If the script puts addresses together from a folder and a name, put `{{XX_THEME}}/assets/site-<version>/` in front of each of them and name the folders with `--include`.
 
 Libraries from a CDN go into a folder beside the page, and the `<script src>` points there. A page that switches its views with `#…` addresses stays one page; it works in WordPress as it is.
 
@@ -154,7 +158,7 @@ python -I theme/package.py <theme>                             → theme/<theme>
 python -I theme/package.py <theme> <theme>-video "Name Video"  → same code, separate folder and name: second theme (§14.3)
 ```
 
-The version is read from `style.css` and `.DS_Store` stays out. `package.sh` is for macOS (it needs BSD `sed -i ''` and `zip`). On Windows and Linux use `package.py` with the same arguments **[Tested: Windows]**. Both are in the skill's `scripts/` folder. The examples write `python`; on macOS and many Linux systems the command is `python3`.
+The version is read from `style.css` and `.DS_Store` stays out. The script reminds you when there is no `screenshot.jpg` (home page, 1200 × 900); without it the theme is an empty card under Appearance → Themes. `package.sh` is for macOS (it needs BSD `sed -i ''` and `zip`). On Windows and Linux use `package.py` with the same arguments **[Tested: Windows]**. Both are in the skill's `scripts/` folder. The examples write `python`; on macOS and many Linux systems the command is `python3`.
 
 ### 5.4 Comments do not reach the site [Tested]
 

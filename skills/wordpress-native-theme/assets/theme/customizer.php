@@ -5,6 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function xx_fields( $lang ) {
 	static $xx_cache = array();
+	if ( function_exists( 'xx_content_fields' ) ) {
+		return xx_content_fields( $lang );
+	}
 	if ( ! isset( $xx_cache[ $lang ] ) ) {
 		$xx_file = get_theme_file_path( 'parts/' . $lang . '/fields.json' );
 		$xx_data = is_readable( $xx_file ) ? json_decode( (string) file_get_contents( $xx_file ), true ) : null;
@@ -239,7 +242,7 @@ function xx_customizer_data() {
 		'pages'  => array(),
 	);
 	foreach ( XX_LANGS as $xx_lang ) {
-		$xx_data['pages'][ 'xx_content_' . $xx_lang ] = function_exists( 'pll_home_url' ) ? pll_home_url( $xx_lang ) : home_url( '/' );
+		$xx_data['pages'][ 'xx_content_' . $xx_lang ] = xx_home( $xx_lang );
 		foreach ( xx_fields( $xx_lang )['fields'] as $xx_k => $xx_field ) {
 			if ( 'text' === $xx_field['type'] || 'image' === $xx_field['type'] ) {
 				$xx_data[ 'text' === $xx_field['type'] ? 'texts' : 'images' ][ $xx_lang . '-' . $xx_k ] = strtr( $xx_field['default'], $xx_base );

@@ -1,6 +1,6 @@
 # Script contracts
 
-The scripts in this file do not ship with the skill, except `build.py`, which covers a page in one HTML file. The others depend on the HTML structure of the design, so they are written in each project. The tables say what each one must do and what it must check; the details are in the section named. One rule for all: if a script cannot find the structure it relies on, it stops; it never produces broken output silently (§2).
+The scripts in this file do not ship with the skill, except `build.py`, which covers a page in one HTML file. A theme written in templates (§23) needs none of them. The others depend on the HTML structure of the design, so they are written in each project. The tables say what each one must do and what it must check; the details are in the section named. One rule for all: if a script cannot find the structure it relies on, it stops; it never produces broken output silently (§2).
 
 Paths are relative to the `wp/` folder (§3).
 

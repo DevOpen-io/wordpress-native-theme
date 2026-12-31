@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"defaultPalette": false,
+			"palette": [
+				{ "slug": "ink", "name": "Ink", "color": "#111111" },
+				{ "slug": "paper", "name": "Paper", "color": "#ffffff" },
+				{ "slug": "accent", "name": "Accent", "color": "#0b57d0" }
+			]
+		},
+		"layout": { "contentSize": "720px", "wideSize": "1120px" }
+	}
+}

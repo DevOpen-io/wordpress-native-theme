@@ -1,4 +1,6 @@
-# Multi-page sites and blogs
+# Several HTML pages, printed exactly
+
+This is the harder of two ways to several pages: every page of the design stays character for character. If the client is to manage the pages, or the design may be rebuilt in templates, §23 is shorter and has a menu, posts and a post list from the start.
 
 ## §21. Extending to several pages [Tested: blog project (5 pages, blog), migration project (6 pages + posts); locally]
 

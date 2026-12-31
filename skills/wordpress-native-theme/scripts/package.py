@@ -31,3 +31,5 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         else:
             z.write(f, path)
 print(out, f"{out.stat().st_size / 1024:.0f} KB")
+if not list(theme.glob("screenshot.*")):
+    print("  CHECK no screenshot: Appearance → Themes shows an empty card. Photograph the home page at 1200 × 900 into screenshot.jpg.")

@@ -1,12 +1,14 @@
 """REST helper. Credentials in ~/.wp-<project> (user:application-password), address in ~/.wp-<project>-url. Project name from the WP_PROJECT environment variable.
 
 Credentials only ever go to the site's own host, and only over HTTPS (localhost is exempt for local tests).
-Any other address, or a redirect to another host, is stopped before the request is sent."""
-import base64, json, os, time, urllib.request, urllib.error
+Any other address, or a redirect to another host, is stopped before the request is sent.
+WP_PROJECT=preview is the local site: preview.py writes its two files into .preview, beside this script."""
+import base64, http.cookiejar, json, os, time, urllib.request, urllib.error
 from urllib.parse import urlsplit
 PROJECT = os.environ.get("WP_PROJECT", "project")
-SITE = open(os.path.expanduser(f"~/.wp-{PROJECT}-url")).read().strip().rstrip("/")
-AUTH = "Basic " + base64.b64encode(open(os.path.expanduser(f"~/.wp-{PROJECT}")).read().strip().encode()).decode()
+HOME = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".preview") if PROJECT == "preview" else os.path.expanduser("~")
+SITE = open(os.path.join(HOME, f".wp-{PROJECT}-url")).read().strip().rstrip("/")
+AUTH = "Basic " + base64.b64encode(open(os.path.join(HOME, f".wp-{PROJECT}")).read().strip().encode()).decode()
 
 
 def safe(url):
@@ -23,7 +25,7 @@ class Redirects(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, safe(newurl))
 
 
-OPENER = urllib.request.build_opener(Redirects)
+OPENER = urllib.request.build_opener(Redirects, urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
 
 def request(path, data=None, method=None, raw=None, headers=None, tries=3, timeout=240):

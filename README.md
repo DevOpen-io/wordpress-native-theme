@@ -1,14 +1,21 @@
 # wordpress-native-theme
 
-A Claude skill that takes a finished HTML design to WordPress as a small custom PHP theme, without a page builder.
+Native WordPress themes, built by your agent. Small custom PHP themes, without a page builder.
 
-The design stays as it is: it is built into theme parts and the theme prints them. Languages are left to Polylang, SEO to Rank Math, form storage to Forminator.
+| | As it is | As WordPress pages |
+|---|---|---|
+| You bring | A finished design: HTML file, Claude artifact, ChatGPT export | The same |
+| You get | A theme that prints the design exactly, on one page | The design rebuilt in WordPress templates, with real pages, posts and menus |
+| Login to your site | Not needed, you upload a zip | A REST login (application password), so that the agent can create the pages |
+
+In both, texts, pictures and sections are edited under Appearance → Customize. Languages are left to Polylang, SEO to Rank Math, form storage to Forminator. Tried with Claude so far.
 
 ## What it covers
 
 - An exact WordPress theme from an HTML package, an artifact or a ChatGPT export
+- The same design as real pages, a blog and menus the client manages
 - Moving a live Elementor site to a native theme, with a way back
-- Bilingual sites, multi-page sites and blogs
+- Bilingual sites
 - A form endpoint that works on cached pages
 - LCP, video and accessibility fixes
 - Editing texts, images, the logo and links under Appearance → Customize, and hiding sections
@@ -37,12 +44,12 @@ Or call it directly: `/wordpress-native-theme`
 ```
 skills/wordpress-native-theme/
   SKILL.md            decision table, architecture, working rules, file index
-  references/         one file per topic (theme, languages, media, forms, speed, testing, release, migration)
-  assets/theme/       starter theme and Customizer panel
-  scripts/            page builder, field generator, prefix change, packaging, REST helper, credential prompt
+  references/         one file per topic (writing a theme, exact copies, languages, media, forms, speed, testing, release, migration)
+  assets/             two starter themes with shared Customizer and form code
+  scripts/            theme setup, page builder, local preview, pages over REST, fonts, packaging
 ```
 
-The shipped theme and `build.py` cover one page in one or two languages. Designed blogs and several designed pages need project code (`references/multi-page-sites.md`). The other scripts named in the text depend on the design, so they are not included; `references/script-contracts.md` says what each one has to do.
+The other scripts named in the text depend on the design, so they are not included; `references/script-contracts.md` says what each one has to do.
 
 ## Landing page
 

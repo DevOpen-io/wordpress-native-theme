@@ -8,13 +8,14 @@ and meta.json, parts/fonts.css, and copies the files the page uses to assets/sit
 It stops when something is left that would break on the site. Lines that start with CHECK need a person's decision.
 What a design needs on top (language versions, legal links, the form) belongs in transform.py, before this script.
 """
-import argparse, html, json, pathlib, posixpath, re, shutil, sys, urllib.request
+import argparse, html, json, pathlib, posixpath, re, shutil, sys
 from urllib.parse import quote, unquote
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # fields.py lies beside this file
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # fields.py and fonts.py lie beside this file
+import fonts
 ATTRS = r"""(?:"[^"]*"|'[^']*'|[^'">])*"""
 RAW = re.compile(r"(<!--.*?-->|<(script|style|textarea)\b" + ATTRS + r">.*?</\2\s*>)", re.S | re.I)
 LEAD = re.compile(r"\s+|<(title|style|script|noscript)\b" + ATTRS + r">.*?</\1\s*>|<(?:meta|link|base)\b" + ATTRS + ">", re.S | re.I)
@@ -28,7 +29,6 @@ GOOGLE_IMPORT = re.compile(r"""@import\s+(?:url\(\s*)?["']?(https://fonts\.googl
 OUTSIDE = re.compile(r"(?:[a-z][a-z\d+.-]*:|//|#|\{\{|$)", re.I)
 NOT_FILES = {"alt", "title", "id", "class", "name", "value", "content", "placeholder", "download", "aria-label"}
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">'
-CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
 
 
 def stop(*lines):
@@ -82,11 +82,15 @@ def main():
     a = p.parse_args()
     source, theme = pathlib.Path(a.page), pathlib.Path(a.theme)
     root = pathlib.Path(a.root) if a.root else source.parent
-    P = re.search(r"function (\w+?)_lang\(", (theme / "functions.php").read_text(encoding="utf-8"))[1].upper()
+    code = (theme / "functions.php").read_text(encoding="utf-8")
+    P = re.search(r"const (\w+?)_LANGS", code)[1]
     version = re.search(r"^Version: *(\S+)", (theme / "style.css").read_text(encoding="utf-8"), re.M)[1]
     site = f"assets/site-{version}"
     media = json.loads(pathlib.Path(a.media).read_text(encoding="utf-8")) if a.media else {}
-    notes, files, missing, pages, fonts = [], {}, [], [], []
+    notes, files, missing, pages, faces = [], {}, [], [], []
+    codes = {x.upper() for x in re.findall(r"'(\w\w)'", re.search(r"_LANGS = array\(([^)]*)\)", code)[1])}
+    if a.lang.upper() not in codes:
+        stop(f"{P}_LANGS in functions.php does not have '{a.lang}'")
 
     # ---- files the page uses -------------------------------------------------------------------------------
     def find(t, base=""):
@@ -116,7 +120,7 @@ def main():
                     missing.append(f"{t} (from {rel})")
             here = f"../{site}/{base}/" if base else f"../{site}/"
             for face in FONT_FACE.findall(css):
-                fonts.append(CSS_URL.sub(lambda m: m[0] if OUTSIDE.match(m[1] or m[2] or m[3] or "") else f'url("{here}{m[1] or m[2] or m[3]}")', face))
+                faces.append(CSS_URL.sub(lambda m: m[0] if OUTSIDE.match(m[1] or m[2] or m[3] or "") else f'url("{here}{m[1] or m[2] or m[3]}")', face))
         elif suffix in (".js", ".mjs"):
             js = (root / rel).read_text(encoding="utf-8-sig")
             asked = re.findall(r"""(?:\bfrom|\bimport)\s*\(?\s*["'](\.{1,2}/[^"']+)["']""", js) + re.findall(r"""new\s+URL\(\s*["']([^"']+)["']\s*,\s*import\.meta""", js)
@@ -249,13 +253,9 @@ def main():
         stop("the design loads Google Fonts; add --fetch-fonts to bring the files into the theme (§8.2):", *wanted)
 
     def google(url):
-        get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": CHROME}), timeout=30).read()
-        text = uncomment(get(url).decode("utf-8"))
-        for u in sorted(set(re.findall(r"url\((https://fonts\.gstatic\.com/[^)]+)\)", text))):
-            name = "google-fonts/" + re.sub(r"[^\w.-]+", "-", u.split("/s/")[-1])
-            files[name] = files.get(name) or get(u)
-            text = text.replace(u, "{{" + P + "_THEME}}/" + site + "/" + name)
-        return re.sub(r"\n\s*\n", "\n", text).strip()
+        text, new = fonts.fetch(url, "{{" + P + "_THEME}}/" + site + "/google-fonts/")
+        files.update({"google-fonts/" + k: v for k, v in new.items()})
+        return text
 
     def local(m):
         href = re.search(r"""href=(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", m[0], re.I)
@@ -280,7 +280,7 @@ def main():
     for x in sorted(set(pages)):
         notes.append(f"Link to another page: {x}. Turn it into {{{{{P}_PAGE:slug}}}} in transform.py (§4.3).")
     for name, part in (("head", head), ("body", body)):
-        left = [x for x in re.findall(r"\{\{" + P + r"_([A-Z]+)(?::[\w/-]+)?\}\}", part) if x not in {"UPLOADS", "EN", "TR", "REST", "THEME", "PAGE"}]
+        left = [x for x in re.findall(r"\{\{" + P + r"_([A-Z]+)(?::[\w/-]+)?\}\}", part) if x not in {"UPLOADS", "REST", "THEME", "PAGE"} | codes]
         if left:
             stop(f"unknown placeholders in {name}.html:", *sorted(set(left)))
         if fixed := re.search(r"""https?://[^"'\s)]*/wp-content/[^"'\s)]*""", part):
@@ -290,7 +290,7 @@ def main():
 
     # ---- write -----------------------------------------------------------------------------------------------
     for block in re.findall(r"<style\b[^>]*>(.*?)</style\s*>", head + body, re.S | re.I):
-        fonts += FONT_FACE.findall(block.replace("{{" + P + "_THEME}}/", "../"))
+        faces += FONT_FACE.findall(block.replace("{{" + P + "_THEME}}/", "../"))
     for rel, f in files.items():
         target = theme / site / rel
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -298,7 +298,7 @@ def main():
             target.write_bytes(f)
         else:
             shutil.copyfile(f, target)
-    meta["files"], meta["fonts"] = sorted(f"{site}/{x}" for x in files), list(dict.fromkeys(fonts))
+    meta["files"], meta["fonts"] = sorted(f"{site}/{x}" for x in files), list(dict.fromkeys(faces))
     out = theme / "parts" / a.lang
     out.mkdir(parents=True, exist_ok=True)
     for name, text in (("head.html", head), ("body.html", body), ("meta.json", json.dumps(meta, ensure_ascii=False, indent=1) + "\n")):

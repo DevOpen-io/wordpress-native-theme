@@ -10,7 +10,7 @@ The design's form keeps its look and its own validation. When validation passes,
 const abText = k => document.querySelector('[data-msg="' + k + '"]').textContent;
 async function abSend(form, message) {
   const f = form.elements, button = form.querySelector('[type=submit], button');
-  const data = { form: 'form-a', lang: document.documentElement.lang, name: f.name.value, email: f.email.value, consent: f.consent.checked ? 1 : 0 };
+  const data = { form: 'contact', lang: document.documentElement.lang, name: f.name.value, email: f.email.value, consent: f.consent.checked ? 1 : 0 };
   const request = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), credentials: 'omit', keepalive: true };
   button.disabled = true; message.textContent = '';
   try {
@@ -22,11 +22,27 @@ async function abSend(form, message) {
 }
 ```
 
-- **The keys** must be the ones `xx_submit` reads: `form` (a key of `$xx_forms`), `lang`, `name`, `company`, `email`, `phone`, `interest`, `size`, `consent` (1). All values are strings except `consent`. On a two-language site a request without `lang` is a 400. Read a control through `form.elements`: `form.name` is the form's own name.
+- **The keys** must be the ones `form.php` knows: `form` (a key of `XX_FORMS`), the fields of that form, `lang` and `consent` (1). All values are strings except `consent`. On a two-language site a request without `lang` is a 400. Read a control through `form.elements`: `form.name` is the form's own name.
 - **Messages the script shows** are strings in JavaScript, so they are neither translated nor editable. Put them in the page as `<span hidden data-msg="ok">…</span>` (and `fail`, `fill`) and let the script read them from there; `fields.py` then makes a field of each. If the design has no text for a case or a language, write one and put it on the list for the client's approval; do not leave it out.
 
-The endpoint (`xx_submit`, `assets/theme/functions.php`):
-1. **Known fields only**, with length limits. The sample code requires the `interest` field; remove a field the design's form does not have from both the validation (`$xx_valid`) and the saved values (`$xx_values`), otherwise every submission returns 400. Fields with choices (interest, team size) are compared with the list of options on the site. Email with `is_email`, phone `[0-9+()\s.-]`, consent = 1. Anything else is a **400**.
+**The fields** are one list at the top of `form.php`; the check, the entry in Forminator and the email are made from it:
+
+```php
+const XX_FORMS = array(
+	'contact' => array(
+		'label'  => 'Contact',
+		'fields' => array(
+			'name'  => array( 'label' => 'Name', 'type' => 'name', 'max' => 100, 'required' => true ),
+			'topic' => array( 'label' => 'Topic', 'type' => 'text', 'options' => array( 'Option A', 'Option B' ) ),
+		),
+	),
+);
+```
+
+Types: `name`, `email`, `phone`, `textarea`, `text`. With `options` only those values pass. A field without `required` may stay empty. The theme written in templates (§23) already has a form that uses this list (`contact-form.php`); each field needs its label in the content file.
+
+The endpoint (`xx_submit`, `form.php`):
+1. **Known fields only**, with length limits. A field with choices is compared with its list of options. Email with `is_email`, phone `[0-9+()\s.-]`, consent = 1. Anything else is a **400**.
 2. **Limit:** 5 submissions per IP in 10 minutes, 60 per hour on the site → **429**. The counter is a `transient`, the IP only a salted md5; it is not stored. `xx_rate_limit` also keeps the moment the window ends: a counter that restarts its time with every submission would eventually answer 429 to valid submissions that arrive rarely but steadily.
 3. **Storage:** `Forminator_API::add_form_entry` if Forminator is there. The forms create themselves on the first submission (`xx_forminator_form`, ids in the `xx_forminator_forms` option) and stay **drafts**. If one is published, Forminator's own open endpoint accepts entries for it as well; it must stay a draft.
 4. **Notification:** an entry through the API does not trigger Forminator's email; the theme sends it with `wp_mail`, with the site name in the subject and `Reply-To` the sender. The recipient is the site administrator's address (Settings → General) unless the `xx_submission_email` filter gives another one; ask the client which address it should be. **Only if it can send:** `function_exists('mail') || has_action('phpmailer_init')`. If PHP `mail()` is disabled on the host and there is no SMTP plugin, `wp_mail` causes a fatal error in PHPMailer and the endpoint cannot even return a 500 **[Tested: mail() was disabled on two different hosts]**. After saving, the `xx_submission_saved` action runs; later notifications (SMTP, Workspace, CRM) hook into it without touching the theme.

@@ -19,7 +19,7 @@ MSYS_NO_PATHCONV=1 node_modules/.bin/wp-playground-cli php --wordpress-install-m
 
 ### 13.2 Local WordPress: Playground [Tested]
 
-A real WordPress without installing PHP or MySQL: `npm i @wp-playground/cli@3.1.64`, then
+A real WordPress without installing PHP or MySQL. **`python -I wp/theme/preview.py wp/theme/<theme>`** writes the blueprint and a test mu-plugin and prints the command; it takes care of the traps below (404s, permalinks, sample content, Polylang, the Customizer login `/?preview_login=1`, stopped email). `npx` fetches the tool on first use. With a `.zip` instead of the folder it installs the finished package in an empty WordPress. By hand: `npm i @wp-playground/cli@3.1.64`, then
 
 ```
 node_modules/.bin/wp-playground-cli server --port=9411 --blueprint=bp.json \
@@ -83,3 +83,12 @@ To try things under server conditions without touching the live site, keep a sep
 - if the credential file exists: active theme and version, plugin list; compared with the previous run ("updated: a → b"), and whether the required plugins are active.
 
 Its limit: it does not test that the form really writes an entry to Forminator (so as not to create one); look at the number of submissions in the admin now and then. In a new project copy it and adapt the page names, placeholders and list of required plugins.
+
+### 13.8 A quick look at every page: `check.mjs` [Tested: Playground, live]
+
+```
+npm i playwright-core
+node wp/theme/check.mjs <site address> / /about/ /missing/=404 [--shots <folder>]
+```
+
+Opens each path signed out at 360, 820 and 1440 px in the installed Chrome and lists what needs a look: status, PHP messages, left-over placeholders, script errors, missing files, requests to other hosts, anything wider than the screen, headings, controls lower than 44 px. It only reads, so it may also run against a live site. It does not judge the look, does not send the form and does not replace the comparison with a finished design (§13.3).

@@ -3,17 +3,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$xx_tr      = 'tr' === xx_lang();
+$xx_table   = array(
+	'en' => array( 'Page not found', 'Back to home', 'Home' ),
+	'tr' => array( 'Sayfa bulunamadı', 'Ana sayfaya dön', 'Ana sayfa' ),
+);
+$xx_words   = $xx_table[ xx_lang() ] ?? $xx_table['en'];
 $xx_missing = 'text' !== xx_page_type();
-$xx_home    = function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
-$xx_heading = $xx_tr ? 'Sayfa bulunamadı' : 'Page not found';
+$xx_home    = xx_home();
 if ( $xx_missing ) {
 	status_header( 404 );
 	nocache_headers();
 	add_filter(
 		'document_title_parts',
-		function ( $xx_parts ) use ( $xx_heading ) {
-			return array_merge( $xx_parts, array( 'title' => $xx_heading ) );
+		function ( $xx_parts ) use ( $xx_words ) {
+			return array_merge( $xx_parts, array( 'title' => $xx_words[0] ) );
 		}
 	);
 }
@@ -50,12 +53,12 @@ do_action( 'xx_head_end' );
 </head>
 <body class="<?php echo $xx_missing ? 'xx-404' : 'xx-page'; ?>">
 <?php wp_body_open(); ?>
-<header class="xx-header"><a href="<?php echo esc_url( $xx_home ); ?>" aria-label="<?php echo esc_attr( $xx_tr ? 'Ana sayfa' : 'Home' ); ?>"><?php echo xx_logo_html(); ?></a></header>
+<header class="xx-header"><a href="<?php echo esc_url( $xx_home ); ?>" aria-label="<?php echo esc_attr( $xx_words[2] ); ?>"><?php echo xx_logo_html(); ?></a></header>
 <?php if ( $xx_missing ) : ?>
 <main class="xx-missing">
 <p class="xx-code">404</p>
-<h1><?php echo esc_html( $xx_heading ); ?></h1>
-<a class="xx-button" href="<?php echo esc_url( $xx_home ); ?>"><?php echo esc_html( $xx_tr ? 'Ana sayfaya dön' : 'Back to home' ); ?></a>
+<h1><?php echo esc_html( $xx_words[0] ); ?></h1>
+<a class="xx-button" href="<?php echo esc_url( $xx_home ); ?>"><?php echo esc_html( $xx_words[1] ); ?></a>
 </main>
 <?php else : ?>
 <main class="xx-text">

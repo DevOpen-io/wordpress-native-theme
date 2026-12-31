@@ -147,8 +147,8 @@ def main(argv=None):
     a = p.parse_args(argv)
     folder = pathlib.Path(a.folder)
     code = folder.resolve().parents[1] / "functions.php"
-    found = re.search(r"function (\w+?)_lang\(", code.read_text(encoding="utf-8")) if code.is_file() else None
-    a.prefix = a.prefix or (found[1].upper() if found else "XX")
+    found = re.search(r"const (\w+?)_LANGS", code.read_text(encoding="utf-8")) if code.is_file() else None
+    a.prefix = a.prefix or (found[1] if found else "XX")
     body = (folder / "body.html").read_bytes().decode("utf-8")
     if re.search(r"\{\{" + a.prefix + "_[FS]:", body):
         sys.exit("body.html already has fields; run build.py again first.")
