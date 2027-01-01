@@ -16,7 +16,9 @@
   if (repo) {
     $('#command').textContent = 'npx skills add ' + repo;
     [stars, $('#repo')].forEach((a) => { a.href = 'https://github.com/' + repo; a.hidden = false; });
-    /* live star count; kept for five minutes, because GitHub allows 60 requests an hour. Without an answer only the link stays */
+    /* live star count; kept for five minutes, because GitHub allows 60 requests an hour. Until it answers, or while the
+       repository is private, the last known number in data-stars is shown */
+    if (count.dataset.stars) showStars(+count.dataset.stars);
     let kept;
     try { kept = JSON.parse(sessionStorage.getItem('stars')); } catch {}
     if (kept && kept.repo === repo && Date.now() - kept.at < 300000) showStars(kept.n);

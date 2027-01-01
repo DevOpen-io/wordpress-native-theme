@@ -53,7 +53,7 @@ The other scripts named in the text depend on the design, so they are not includ
 
 ## Landing page
 
-It lives in `docs/` and needs no build. On GitHub choose Settings → Pages → Deploy from a branch → `main` and `/docs` to publish it. The install command, the GitHub links and the live star count follow `data-repo="owner/name"` in `docs/index.html`; change it there in a fork. Stars only show while the repository is public.
+It lives in `docs/` and needs no build. On GitHub choose Settings → Pages → Deploy from a branch → `main` and `/docs` to publish it. The install command, the GitHub links and the live star count follow `data-repo="owner/name"` in `docs/index.html`; change it there in a fork. While the repository is private GitHub gives no count, and the page shows the last known one from `data-stars`.
 
 ## How far to trust it
 
