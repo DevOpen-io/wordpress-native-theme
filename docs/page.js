@@ -43,6 +43,9 @@
     try { localStorage.setItem('theme', v); } catch {}
   });
 
+  /* the rings follow the numbers inside them */
+  $$('.gauge').forEach((g) => g.style.setProperty('--v', parseInt(g.textContent, 10) || 0));
+
   /* sections appear as they are reached; loops stop off screen */
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver((es) => es.forEach((e) => {

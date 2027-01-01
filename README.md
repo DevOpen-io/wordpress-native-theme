@@ -10,6 +10,12 @@ Native WordPress themes, built by your agent. Small custom PHP themes, without a
 
 In both, texts, pictures and sections are edited under Appearance → Customize. Languages are left to Polylang, SEO to Rank Math, form storage to Forminator. Tried with Claude so far.
 
+## Example
+
+[![The first screen of Corvane](.github/corvane.webp)](https://corvane.devopen.io/)
+
+[corvane.devopen.io](https://corvane.devopen.io/) is a demo made with this skill: a finished HTML design of nine pages with an opening film, moved to a native theme. Lighthouse gives its home page 100 in all four categories, on a phone and on a desktop. The company is fictional.
+
 ## What it covers
 
 - An exact WordPress theme from an HTML package, an artifact or a ChatGPT export

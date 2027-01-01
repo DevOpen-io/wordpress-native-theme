@@ -153,7 +153,14 @@ html:not(.js) :is(#theme, #copy, .compare input) { display: none; }
 .tile p:not(.num) { font-size: var(--lead); line-height: 1.45; max-width: 24em; }
 .num { font-size: var(--h2); font-weight: 500; letter-spacing: -.06em; line-height: 1; color: var(--ink); white-space: nowrap; }
 .tile.wide { container-type: inline-size; }
-.wide .num { color: #0a0a0a; white-space: nowrap; word-spacing: .02em; font-size: min(12.4cqi, 4.25rem); }
+/* the scores, drawn the way PageSpeed draws them: --v is the score, out of 100 */
+.gauges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem .25rem; }
+.gauges li { display: grid; justify-items: center; align-content: start; gap: .65rem; text-align: center; font-size: clamp(.6875rem, 3.3cqi, 1.0625rem); font-weight: 500; line-height: 1.2; }
+.gauge { position: relative; display: grid; place-items: center; width: min(88%, 6rem); aspect-ratio: 1; border-radius: 50%; background: #fff; }
+.gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge circle { fill: #e6faf0; stroke: #0c6; stroke-width: 8; stroke-linecap: round; stroke-dasharray: var(--v) 100; }
+.gauge b { position: relative; color: #006b34; font-size: clamp(1.125rem, 5.6cqi, 1.875rem); font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+@container (max-width: 270px) { .gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gauges li { font-size: .8125rem; } .gauge { width: 4.25rem; } }
 
 /* symptoms */
 .symptoms { background: var(--bg); color: var(--text); padding-block: var(--rhythm); }
@@ -276,6 +283,8 @@ html:not(.js) :is(#theme, #copy, .compare input) { display: none; }
   .js .dot { animation: part 1.4s var(--ease) .35s backwards; z-index: -1; }
   .dee pre { animation: drift 26s cubic-bezier(.65, 0, .35, 1) 2s infinite alternate; }
   .tile.wide { animation: flow 9s linear infinite; }
+  .js .gauge circle { transition: stroke-dasharray 1.1s var(--ease) .3s; }
+  .js .tile.wide:not(.seen) .gauge circle { stroke-dasharray: 0 100; }
   .paused .dee pre, .tile.wide.paused { animation-play-state: paused; }
   .js [data-reveal] { opacity: .01; transform: translateY(26px); transition: opacity .78s var(--ease), transform .78s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
   .js [data-reveal].seen { opacity: 1; transform: none; }
