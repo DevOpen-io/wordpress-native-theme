@@ -99,8 +99,10 @@ h3 { font-size: var(--h3); line-height: 1.15; letter-spacing: -.04em; }
 @property --pos { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 .same { padding-block: clamp(3rem, 5vw, 5rem) var(--rhythm); }
 .transfer { --pos: 50%; --half: 12%; }
-.compare { position: relative; margin: 0; border-radius: var(--r-card); overflow: hidden; aspect-ratio: 1440 / 919; background: #17101a; isolation: isolate; }
-.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.compare { container-type: size; position: relative; margin: 0; border-radius: var(--r-card); overflow: hidden; aspect-ratio: 1440 / 919; background: #17101a; isolation: isolate; }
+.compare img { position: absolute; inset: 0 0 auto; width: 100%; height: auto; min-height: 100%; object-fit: cover; display: block; }
+.compare .slim { display: none; }
+.compare::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
 .compare .wp { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .xray { position: absolute; top: 0; bottom: 0; left: calc(var(--pos) - var(--half)); width: calc(2 * var(--half)); margin: 0; padding: 2rem 0 0 2rem; overflow: hidden; background: #14181a; color: #d3dbd8; font: 400 .9375rem/1.9 "Maple Mono", var(--code); white-space: pre; }
 .xray code { display: block; font: inherit; }
@@ -249,8 +251,9 @@ html:not(.js) :is(#theme, #copy, .compare input) { display: none; }
   .faq-list summary { padding-inline: 1.35rem; }
   .faq-list details p { padding-inline: 1.35rem; }
   .command { flex-direction: column; align-items: stretch; }
-  .compare { aspect-ratio: 1; }
-  .compare img { object-position: 19% 0; }
+  .compare { aspect-ratio: 4 / 5; }
+  .compare .wide { display: none; }
+  .compare .slim { display: block; }
   .transfer { --half: 23%; }
   .xray { padding: 1rem 0 0 1rem; font-size: .75rem; line-height: 1.8; }
   .edge svg { width: 46px; height: 46px; padding: 11px; }
@@ -266,6 +269,8 @@ html:not(.js) :is(#theme, #copy, .compare input) { display: none; }
 @keyframes part { from { transform: translateY(98%); } to { transform: none; } }
 @keyframes drift { from { transform: none; } to { transform: translateY(-38%); } }
 @keyframes sweep { 0%, 12% { --pos: calc(-9% - var(--half)); animation-timing-function: cubic-bezier(.55, 0, .35, 1); } 64%, 100% { --pos: calc(109% + var(--half)); } }
+/* both pages scroll down together inside the frame and go back up; a picture no taller than the frame stays still */
+@keyframes scroll-down { 0%, 3% { transform: none; animation-timing-function: linear; } 91%, 95% { transform: translateY(min(0px, 100cqh - 100%)); animation-timing-function: cubic-bezier(.65, 0, .35, 1); } 100% { transform: none; } }
 @keyframes read { 0%, 14% { transform: none; } 64%, 100% { transform: translateY(-16%); } }
 @keyframes stamp-in { 0% { opacity: 0; scale: .7; } 3%, 9% { opacity: 1; scale: 1; } 13%, 100% { opacity: 0; scale: .9; } }
 @keyframes stamp-out { 0%, 61% { opacity: 0; scale: .7; } 67%, 88% { opacity: 1; scale: 1; } 94%, 100% { opacity: 0; scale: 1; } }
@@ -297,11 +302,13 @@ html:not(.js) :is(#theme, #copy, .compare input) { display: none; }
   .stamp-html { animation: stamp-in 9s infinite; }
   .stamp-wp { animation: stamp-out 9s infinite; }
   .rail i { animation: rail 9s infinite; }
+  .compare img { animation: scroll-down 45s infinite; }
   .xray code { animation: read 9s infinite linear; }
   .chip.from { animation: from 9s infinite; }
   .chip.to { animation: to 9s infinite; }
   .transfer.paused, .transfer.paused * { animation-play-state: paused; }
-  .transfer.held, .transfer.held * { animation: none; }
+  .transfer.held, .transfer.held :not(img) { animation: none; }
+  .transfer.held .compare img { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

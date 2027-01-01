@@ -65,83 +65,84 @@
 <section class="same wrap" id="same">
   <div class="intro">
     <h2 data-reveal>Can you spot the difference?</h2>
-    <p data-reveal style="--i:1">WordPress on the left, the original HTML on the right. At 1440 pixels wide, not one pixel differs. Drag it yourself.</p>
+    <p data-reveal style="--i:1">WordPress on the left, the original HTML on the right, all the way down the page. Drag it yourself.</p>
   </div>
   <div class="transfer" data-reveal style="--i:2">
     <figure class="compare">
-      <img src="images/html.webp" width="1440" height="919" loading="lazy" decoding="async" alt="The DevOpen home page opened as a plain HTML file: a large heading on the left, a terminal window on the right.">
-      <img class="wp" src="images/wordpress.webp" width="1440" height="919" loading="lazy" decoding="async" alt="The same page printed by the WordPress theme; it looks the same.">
-      <pre class="xray" aria-hidden="true"><code><span class="pu">&lt;</span><span class="tg">nav</span><span class="pu">&gt;</span>
-  <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pu">=</span><span class="st">"#projects"</span><span class="pu">&gt;</span>
-    Projects
+      <img class="wide" src="images/html.webp" width="1280" height="8034" loading="lazy" decoding="async" alt="The Corvane home page opened as plain HTML, from the opening film down to the footer.">
+      <img class="wp wide" src="images/wordpress.webp" width="1280" height="8034" loading="lazy" decoding="async" alt="The same page printed by the WordPress theme; it looks the same.">
+      <img class="slim" src="images/html-phone.webp" width="600" height="12498" loading="lazy" decoding="async" alt="The Corvane home page as plain HTML on a phone.">
+      <img class="wp slim" src="images/wordpress-phone.webp" width="600" height="12498" loading="lazy" decoding="async" alt="The same phone page printed by the WordPress theme; it looks the same.">
+      <pre class="xray" aria-hidden="true"><code><span class="pu">&lt;</span><span class="tg">header</span> <span class="at">class</span><span class="pu">=</span><span class="st">"header"</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">class</span><span class="pu">=</span><span class="st">"brand"</span>
+     <span class="at">href</span><span class="pu">=</span><span class="st">"#top"</span><span class="pu">&gt;</span>
+    Corvane
   <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
-  <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pu">=</span><span class="st">"#about"</span><span class="pu">&gt;</span>
-    About
+  <span class="pu">&lt;</span><span class="tg">nav</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pu">=</span><span class="st">"/story/"</span><span class="pu">&gt;</span>
+      Our Story
+    <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pu">=</span><span class="st">"/workspaces/"</span><span class="pu">&gt;</span>
+      Workspaces
+    <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pu">=</span><span class="st">"/inside/"</span><span class="pu">&gt;</span>
+      Inside
+    <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pu">=</span><span class="st">"/contact/"</span><span class="pu">&gt;</span>
+      Contact
+    <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;/</span><span class="tg">nav</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">class</span><span class="pu">=</span><span class="st">"cta"</span>
+     <span class="at">href</span><span class="pu">=</span><span class="st">"/book/"</span><span class="pu">&gt;</span>
+    Book a Desk
   <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
-  <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pu">=</span><span class="st">"#blog"</span><span class="pu">&gt;</span>
-    Blog
-  <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
-  <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pu">=</span><span class="st">"#contact"</span><span class="pu">&gt;</span>
-    Contact
-  <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
-<span class="pu">&lt;/</span><span class="tg">nav</span><span class="pu">&gt;</span>
+<span class="pu">&lt;/</span><span class="tg">header</span><span class="pu">&gt;</span>
 
-<span class="pu">&lt;</span><span class="tg">main</span> <span class="at">class</span><span class="pu">=</span><span class="st">"hero"</span>
-      <span class="at">id</span><span class="pu">=</span><span class="st">"home"</span><span class="pu">&gt;</span>
-  <span class="pu">&lt;</span><span class="tg">p</span> <span class="at">class</span><span class="pu">=</span><span class="st">"kicker"</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;</span><span class="tg">b</span><span class="pu">&gt;</span>DevOpen<span class="pu">&lt;/</span><span class="tg">b</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;</span><span class="tg">i</span><span class="pu">&gt;</span>//<span class="pu">&lt;/</span><span class="tg">i</span><span class="pu">&gt;</span>
-    Open source
-    collective
-  <span class="pu">&lt;/</span><span class="tg">p</span><span class="pu">&gt;</span>
+<span class="pu">&lt;</span><span class="tg">main</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;</span><span class="tg">section</span> <span class="at">class</span><span class="pu">=</span><span class="st">"hero"</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">video</span> <span class="at">autoplay</span>
+           <span class="at">muted</span> <span class="at">loop</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;/</span><span class="tg">video</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">h1</span><span class="pu">&gt;</span>
+      Good Work,
+      Good <span class="pu">&lt;</span><span class="tg">em</span><span class="pu">&gt;</span>Mood.<span class="pu">&lt;/</span><span class="tg">em</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;/</span><span class="tg">h1</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;/</span><span class="tg">section</span><span class="pu">&gt;</span>
 
-  <span class="pu">&lt;</span><span class="tg">h1</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;</span><span class="tg">em</span><span class="pu">&gt;</span>Building<span class="pu">&lt;/</span><span class="tg">em</span><span class="pu">&gt;</span> in
-    <span class="pu">&lt;</span><span class="tg">br</span><span class="pu">&gt;</span>
-    the open.
-  <span class="pu">&lt;/</span><span class="tg">h1</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;</span><span class="tg">section</span> <span class="at">class</span><span class="pu">=</span><span class="st">"scene"</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">h2</span><span class="pu">&gt;</span>
+      The first floor
+      opened in <span class="pu">&lt;</span><span class="tg">b</span><span class="pu">&gt;</span>2009<span class="pu">&lt;/</span><span class="tg">b</span><span class="pu">&gt;</span>
+      on Canal Street:
+      one big room with
+      good light, long
+      tables and its own
+      way of working.
+    <span class="pu">&lt;/</span><span class="tg">h2</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;/</span><span class="tg">section</span><span class="pu">&gt;</span>
 
-  <span class="pu">&lt;</span><span class="tg">p</span><span class="pu">&gt;</span>
-    An Istanbul software
-    collective making
-    <span class="pu">&lt;</span><span class="tg">strong</span><span class="pu">&gt;</span>
-      free, carefully
-      built tools
-    <span class="pu">&lt;/</span><span class="tg">strong</span><span class="pu">&gt;</span>
-    for the Flutter
-    ecosystem.
-    No algorithms,
-    no tracking,
-    no lock-in.
-  <span class="pu">&lt;/</span><span class="tg">p</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;</span><span class="tg">section</span> <span class="at">class</span><span class="pu">=</span><span class="st">"rooms"</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">h2</span><span class="pu">&gt;</span>
+      Three rooms,
+      <span class="pu">&lt;</span><span class="tg">em</span><span class="pu">&gt;</span>one floor.<span class="pu">&lt;/</span><span class="tg">em</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;/</span><span class="tg">h2</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">button</span> <span class="at">role</span><span class="pu">=</span><span class="st">"tab"</span><span class="pu">&gt;</span>
+      Your Desk
+    <span class="pu">&lt;/</span><span class="tg">button</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">button</span> <span class="at">role</span><span class="pu">=</span><span class="st">"tab"</span><span class="pu">&gt;</span>
+      Team Table
+    <span class="pu">&lt;/</span><span class="tg">button</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">button</span> <span class="at">role</span><span class="pu">=</span><span class="st">"tab"</span><span class="pu">&gt;</span>
+      Phone Booth
+    <span class="pu">&lt;/</span><span class="tg">button</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;/</span><span class="tg">section</span><span class="pu">&gt;</span>
 
-  <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">class</span><span class="pu">=</span><span class="st">"btn go"</span>
-     <span class="at">href</span><span class="pu">=</span><span class="st">"#projects"</span><span class="pu">&gt;</span>
-    Explore projects →
-  <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
-  <span class="pu">&lt;</span><span class="tg">a</span> <span class="at">class</span><span class="pu">=</span><span class="st">"btn"</span>
-     <span class="at">href</span><span class="pu">=</span><span class="st">"#github"</span><span class="pu">&gt;</span>
-    GitHub
-  <span class="pu">&lt;/</span><span class="tg">a</span><span class="pu">&gt;</span>
-
-  <span class="pu">&lt;</span><span class="tg">dl</span> <span class="at">class</span><span class="pu">=</span><span class="st">"stats"</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;</span><span class="tg">div</span><span class="pu">&gt;</span>
-      <span class="pu">&lt;</span><span class="tg">dt</span><span class="pu">&gt;</span>15<span class="pu">&lt;/</span><span class="tg">dt</span><span class="pu">&gt;</span>
-      <span class="pu">&lt;</span><span class="tg">dd</span><span class="pu">&gt;</span>Public repos<span class="pu">&lt;/</span><span class="tg">dd</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;/</span><span class="tg">div</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;</span><span class="tg">div</span><span class="pu">&gt;</span>
-      <span class="pu">&lt;</span><span class="tg">dt</span><span class="pu">&gt;</span>128<span class="pu">&lt;/</span><span class="tg">dt</span><span class="pu">&gt;</span>
-      <span class="pu">&lt;</span><span class="tg">dd</span><span class="pu">&gt;</span>Releases<span class="pu">&lt;/</span><span class="tg">dd</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;/</span><span class="tg">div</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;</span><span class="tg">div</span><span class="pu">&gt;</span>
-      <span class="pu">&lt;</span><span class="tg">dt</span><span class="pu">&gt;</span>5<span class="pu">&lt;/</span><span class="tg">dt</span><span class="pu">&gt;</span>
-      <span class="pu">&lt;</span><span class="tg">dd</span><span class="pu">&gt;</span>Platforms<span class="pu">&lt;/</span><span class="tg">dd</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;/</span><span class="tg">div</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;</span><span class="tg">div</span><span class="pu">&gt;</span>
-      <span class="pu">&lt;</span><span class="tg">dt</span><span class="pu">&gt;</span>2<span class="pu">&lt;/</span><span class="tg">dt</span><span class="pu">&gt;</span>
-      <span class="pu">&lt;</span><span class="tg">dd</span><span class="pu">&gt;</span>Founders<span class="pu">&lt;/</span><span class="tg">dd</span><span class="pu">&gt;</span>
-    <span class="pu">&lt;/</span><span class="tg">div</span><span class="pu">&gt;</span>
-  <span class="pu">&lt;/</span><span class="tg">dl</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;</span><span class="tg">section</span> <span class="at">class</span><span class="pu">=</span><span class="st">"care"</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;</span><span class="tg">h2</span><span class="pu">&gt;</span>
+      The same care
+      <span class="pu">&lt;</span><span class="tg">em</span><span class="pu">&gt;</span>on every floor.<span class="pu">&lt;/</span><span class="tg">em</span><span class="pu">&gt;</span>
+    <span class="pu">&lt;/</span><span class="tg">h2</span><span class="pu">&gt;</span>
+  <span class="pu">&lt;/</span><span class="tg">section</span><span class="pu">&gt;</span>
 <span class="pu">&lt;/</span><span class="tg">main</span><span class="pu">&gt;</span></code></pre>
       <span class="edge edge-wp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg></span>
       <span class="edge edge-html" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span>
@@ -151,7 +152,7 @@
     </figure>
     <div class="route" aria-hidden="true"><span class="chip from"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>HTML</span><span class="rail"><i></i></span><span class="chip to"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg>WordPress</span></div>
   </div>
-  <p class="tool-note">The sample is the first screen of devopen.io, written as one HTML file and shot on a local WordPress.</p>
+  <p class="tool-note">The sample is the home page of Corvane, shot once as plain HTML and once on the live WordPress site.</p>
 </section>
 
 <section class="honest" id="honest">
