@@ -63,21 +63,21 @@
     body = process(body);
 
     if (/@keyframes[^{]*\{\s*(?:from|0%)\s*\{[^}]*opacity\s*:\s*0(?:\.0+)?\s*[;}]/i.test(html))
-      notes.push(['The opening fades in from opacity 0', 'Chrome won’t count it as LCP. Start at .01.']);
+      notes.push(['The opening starts invisible', 'PageSpeed can’t measure it. The skill starts it barely visible.']);
     if (/html\[lang=["']?[a-z]{2}["']?\]/i.test(html))
-      notes.push(['The CSS looks for a two-letter language', 'WordPress prints en-US. The theme makes it en.']);
+      notes.push(['The design expects “en”', 'WordPress says “en-US”. The skill makes them match.']);
     if (/<form\b/i.test(body))
-      notes.push(['There’s a form', 'It goes to the theme’s REST endpoint, without a nonce.']);
+      notes.push(['There’s a form', 'The skill connects it to WordPress.']);
     if (/fonts\.(?:googleapis|gstatic)\.com/i.test(html))
-      notes.push(['Google Fonts link', 'Bring the font files into the theme.']);
+      notes.push(['Fonts come from Google', 'The skill moves them into the theme.']);
     if (/codecs=["']?hvc1\.\d/i.test(html))
-      notes.push(['Long HEVC string', 'Some Android phones won’t play the film. Use the short hvc1.']);
+      notes.push(['The film may not play on Android', 'The skill corrects how it’s labelled.']);
     if ((html.match(/<video\b[^>]*preload\s*=\s*["']?(?:metadata|auto)/gi) || []).length)
-      notes.push(['Video loads right away', 'Set preload="none" on the ones off screen.']);
+      notes.push(['Video loads right away', 'It should wait until someone scrolls near.']);
     if (/scroll-snap-type/i.test(html))
-      notes.push(['Scrolling snaps to sections', 'Turn it off on phones so the page stays where it’s left.']);
+      notes.push(['Scrolling snaps to sections', 'Better turned off on phones.']);
     if (bodyTag && bodyTag[1].trim())
-      notes.push(['<body> has attributes', 'The theme prints <body> itself; carry the class over separately.']);
+      notes.push(['<body> carries its own class', 'The skill takes it along.']);
 
     return { head, body, removed, comments, paths, notes };
   }
