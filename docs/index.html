@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-repo="">
+<html lang="en" data-theme="light" data-repo="DevOpen-io/wordpress-native-theme">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,13 +17,13 @@
 <a class="skip" href="#content">Skip to content</a>
 
 <header class="top"><div class="wrap top-in">
-  <a class="brand" href="#content"><svg viewBox="127 124 746 829" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M153 124H458A414.5 414.5 0 0 1 458 953H153a26 26 0 0 1-26-26V150a26 26 0 0 1 26-26ZM329 194a129 129 0 1 0 0 258a129 129 0 0 0 0-258Z"/></svg>Davut İlbak</a>
+  <a class="brand" href="#content"><svg class="logo" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9 4 20l10 11M50 9l10 11-10 11"/><path class="slash" d="M37 9 27 31" opacity="0"/><path class="w" pathLength="1" style="stroke:var(--logo,#2795a8)" d="M21 10l5.5 20L32 15l5.5 15L43 10"/></svg>wordpress-native-theme</a>
   <nav aria-label="Page">
-    <a href="#try">Try it</a>
-    <a href="#how">How it works</a>
+    <a href="#same">Compare</a>
     <a href="#symptoms">Symptoms</a>
     <a href="#faq">Questions</a>
   </nav>
+  <a class="stars" id="stars" href="#install" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Star</span><b id="star-count" hidden></b></a>
   <a class="btn" href="#install">Get the skill</a>
   <button type="button" class="icon-btn" id="theme" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
 </div></header>
@@ -34,18 +34,31 @@
   <div class="hero-text">
     <h1 class="lines"><span class="line"><span data-line>Your HTML,</span></span> <span class="line"><span data-line style="--i:1">now WordPress.</span></span></h1>
     <p class="lead" data-rise style="--i:3">A Claude skill that moves your finished design to WordPress. No page builder.</p>
-    <p class="actions" data-rise style="--i:4"><a class="btn" href="#install">Get the skill</a><a class="btn btn-2" href="#try">Try your own HTML</a></p>
+    <p class="actions" data-rise style="--i:4"><a class="btn" href="#install">Get the skill</a><a class="btn btn-2" href="#same">See the difference</a></p>
   </div>
   <div class="split" data-ui role="img" aria-label="The page splits in two: the dot is head.html, the letter D is body.html.">
     <div class="dot"><b>head</b></div>
     <div class="dee"><b>body</b><pre><code id="split-code">&lt;header class="hero"&gt;
-  &lt;img src="{{XX_UPLOADS}}/2026/12/xx-photos-bench.webp" alt="Bowls drying on the bench"&gt;
+  &lt;img src="<mark>{{XX_UPLOADS}}</mark>/2027/01/xx-photos-bench.webp" alt="Bowls drying on the bench"&gt;
   &lt;h1&gt;Sample Studio&lt;/h1&gt;
 &lt;/header&gt;
 &lt;form id="book"&gt;
   &lt;input name="name" placeholder="Your name"&gt;
+  &lt;input name="email" type="email"&gt;
   &lt;button&gt;Book a place&lt;/button&gt;
-&lt;/form&gt;</code></pre></div>
+&lt;/form&gt;
+&lt;section id="hours"&gt;
+  &lt;h2&gt;Studio hours&lt;/h2&gt;
+  &lt;p&gt;Saturday 10 am, eight people.&lt;/p&gt;
+  &lt;p&gt;Sunday 2 pm, six people.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section id="address"&gt;
+  &lt;h2&gt;How to find us&lt;/h2&gt;
+  &lt;img src="<mark>{{XX_UPLOADS}}</mark>/2027/01/xx-photos-door.webp" alt="The studio door"&gt;
+&lt;/section&gt;
+&lt;footer&gt;
+  &lt;a href="#book"&gt;Book a place&lt;/a&gt;
+&lt;/footer&gt;</code></pre></div>
   </div>
 </section>
 
@@ -141,63 +154,6 @@
   <p class="tool-note">The sample is the first screen of devopen.io, written as one HTML file and shot on a local WordPress.</p>
 </section>
 
-<section class="try wrap" id="try">
-  <div class="intro">
-    <h2 data-reveal>Now let’s see yours.</h2>
-    <p data-reveal style="--i:1">Paste your HTML over the sample. It never leaves your browser.</p>
-  </div>
-  <div class="tool" data-ui data-reveal style="--i:2">
-    <div class="pane source">
-      <div class="pane-top"><label for="source">index.html</label><button type="button" id="reset" hidden>Back to the sample</button></div>
-      <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-    </div>
-    <div class="pane output">
-      <div class="pane-top"><span>head.html</span></div>
-      <pre tabindex="0" aria-label="head.html output"><code id="out-head"></code></pre>
-      <div class="pane-top"><span>body.html</span></div>
-      <pre tabindex="0" aria-label="body.html output"><code id="out-body"></code></pre>
-    </div>
-    <div class="pane report" aria-live="polite">
-      <div class="pane-top"><span>Build report</span></div>
-      <dl id="counts"></dl>
-      <ul id="notes"></ul>
-    </div>
-  </div>
-  <p class="tool-note">That’s only the first step. The skill does the rest.</p>
-</section>
-
-<section class="how wrap" id="how">
-  <div class="how-text">
-    <h2 data-reveal>Nobody redraws the design.</h2>
-    <div class="step" data-step="source" data-reveal>
-      <p><strong>Hand over the file.</strong> An HTML file, a Claude artifact or a ChatGPT export. Your original stays untouched.</p>
-    </div>
-    <div class="step" data-step="parts" data-reveal>
-      <p><strong>Pick a way.</strong> Keep the design on one page, exactly as it is. Or get real pages, posts and menus your client can edit.</p>
-    </div>
-    <div class="step" data-step="test" data-reveal>
-      <p><strong>See it on your own computer.</strong> The site opens there first, so you can look around before anyone else does.</p>
-    </div>
-    <div class="step" data-step="package" data-reveal>
-      <p><strong>Say when.</strong> Nothing touches your live site without your yes. The old version is kept, in case you change your mind.</p>
-    </div>
-  </div>
-  <div class="tree-wrap">
-    <div class="tree" data-ui aria-label="Project folder" role="group">
-      <div class="pane-top"><span>Project folder</span></div>
-      <ul>
-        <li data-group="source"><b>source/</b><span>your design, untouched</span></li>
-        <li data-group="parts"><b>build.py</b><span>puts the theme together</span></li>
-        <li data-group="parts" class="in"><b>parts/en/head.html</b><span>styles and fonts</span></li>
-        <li data-group="parts" class="in"><b>parts/en/body.html</b><span>the page itself</span></li>
-        <li data-group="test"><b>.tests/playground/</b><span>WordPress on your computer</span></li>
-        <li data-group="package"><b>theme-1.0.1.zip</b><span>the theme you upload</span></li>
-        <li data-group="package"><b>theme-1.0.0.zip</b><span>the version before</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <section class="honest" id="honest">
   <div class="wrap">
     <div class="honest-top">
@@ -289,12 +245,11 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-  <p class="foot-lead"><a class="brand" href="#content"><svg viewBox="127 124 746 829" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M153 124H458A414.5 414.5 0 0 1 458 953H153a26 26 0 0 1-26-26V150a26 26 0 0 1 26-26ZM329 194a129 129 0 1 0 0 258a129 129 0 0 0 0-258Z"/></svg>Davut İlbak</a>To WordPress, design intact.</p>
-  <p class="foot-links"><a href="#try">Try it</a><a href="#how">How it works</a><a href="#symptoms">Symptoms</a><a id="repo" href="#install" hidden>GitHub</a></p>
+  <p class="foot-lead"><a class="brand" href="#content"><svg class="logo" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9 4 20l10 11M50 9l10 11-10 11"/><path class="slash" d="M37 9 27 31" opacity="0"/><path class="w" pathLength="1" style="stroke:var(--logo,#2795a8)" d="M21 10l5.5 20L32 15l5.5 15L43 10"/></svg>wordpress-native-theme</a>To WordPress, design intact.</p>
+  <p class="foot-links"><a href="#same">Compare</a><a href="#symptoms">Symptoms</a><a id="repo" href="#install" hidden>GitHub</a></p>
   <p class="foot-end">© 2026 Davut İlbak</p>
 </div></footer>
 
-<script src="splitter.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

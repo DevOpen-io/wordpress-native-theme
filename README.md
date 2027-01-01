@@ -53,7 +53,7 @@ The other scripts named in the text depend on the design, so they are not includ
 
 ## Landing page
 
-It lives in `docs/` and needs no build. On GitHub choose Settings → Pages → Deploy from a branch → `main` and `/docs` to publish it. The page finds the repository name for its install command from the `github.io` address; on your own domain, put `owner/name` in `data-repo=""` in `docs/index.html`.
+It lives in `docs/` and needs no build. On GitHub choose Settings → Pages → Deploy from a branch → `main` and `/docs` to publish it. The install command, the GitHub links and the live star count follow `data-repo="owner/name"` in `docs/index.html`; change it there in a fork. Stars only show while the repository is public.
 
 ## How far to trust it
 
@@ -61,4 +61,4 @@ Every statement is marked **[Tested]**, **[Known behaviour]** or **[Unverified]*
 
 ## Licence
 
-[MIT](LICENSE). The landing page's sample is the first screen of devopen.io; the HTML5 and WordPress icons come from Simple Icons (CC0), the code font is Maple Mono (SIL Open Font License, `docs/fonts/OFL.txt`), and the WordPress mark is a trademark of the WordPress Foundation.
+[MIT](LICENSE). The landing page's sample is the first screen of devopen.io; the HTML5, WordPress and GitHub icons come from Simple Icons (CC0), the code font is Maple Mono (SIL Open Font License, `docs/fonts/OFL.txt`), and the WordPress mark is a trademark of the WordPress Foundation.
