@@ -61,4 +61,4 @@ Every statement is marked **[Tested]**, **[Known behaviour]** or **[Unverified]*
 
 ## Licence
 
-[MIT](LICENSE). The landing page's sample is the first screen of devopen.io; the HTML5 and WordPress icons come from Simple Icons (CC0), and the WordPress mark is a trademark of the WordPress Foundation.
+[MIT](LICENSE). The landing page's sample is the first screen of devopen.io; the HTML5 and WordPress icons come from Simple Icons (CC0), the code font is Maple Mono (SIL Open Font License, `docs/fonts/OFL.txt`), and the WordPress mark is a trademark of the WordPress Foundation.

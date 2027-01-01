@@ -1,3 +1,4 @@
+@font-face { font-family: "Maple Mono"; font-weight: 400; font-display: swap; src: url(fonts/maple-mono.woff2) format("woff2"); }
 :root, .tone-light {
   --bg: #fff; --surface: #eaeaea; --panel: #ededed; --ink: #0a0a0a; --text: #464646; --note: #656565; --line: rgba(10, 10, 10, .14);
   --accent: #1c7963; --flow: linear-gradient(115deg, #1c7963, #2795a8 50%, #1c7963);
@@ -93,8 +94,9 @@ h3 { font-size: var(--h3); line-height: 1.15; letter-spacing: -.04em; }
 .compare { position: relative; margin: 0; border-radius: var(--r-card); overflow: hidden; aspect-ratio: 1440 / 919; background: #17101a; isolation: isolate; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .compare .wp { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.xray { position: absolute; top: 0; bottom: 0; left: calc(var(--pos) - var(--half)); width: calc(2 * var(--half)); margin: 0; padding: 1.25rem 0 0 1.75rem; overflow: hidden; background: #0a0a0a; color: var(--mint-soft); font: 400 .8125rem/1.62 var(--code); white-space: pre; }
+.xray { position: absolute; top: 0; bottom: 0; left: calc(var(--pos) - var(--half)); width: calc(2 * var(--half)); margin: 0; padding: 2rem 0 0 2rem; overflow: hidden; background: #14181a; color: #d3dbd8; font: 400 .9375rem/1.9 "Maple Mono", var(--code); white-space: pre; }
 .xray code { display: block; font: inherit; }
+.xray .pu { color: #66716f; } .xray .tg { color: #8fd6d0; } .xray .at { color: #9fb0ad; } .xray .st { color: #e8c9a0; }
 .edge { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--mint); pointer-events: none; }
 .edge-wp { left: calc(var(--pos) - var(--half)); }
 .edge-html { left: calc(var(--pos) + var(--half)); }
@@ -284,7 +286,8 @@ html:not(.js) :is(.try, #theme, #copy, a[href="#try"], .compare input) { display
   .command { flex-direction: column; align-items: stretch; }
   .compare { aspect-ratio: 1; }
   .compare img { object-position: 19% 0; }
-  .transfer { --half: 19%; }
+  .transfer { --half: 23%; }
+  .xray { padding: 1rem 0 0 1rem; font-size: .75rem; line-height: 1.8; }
   .edge svg { width: 46px; height: 46px; padding: 11px; }
   .route { gap: .6rem; }
 }
@@ -296,7 +299,7 @@ html:not(.js) :is(.try, #theme, #copy, a[href="#try"], .compare input) { display
 @keyframes part { from { transform: translateY(98%); } to { transform: none; } }
 @keyframes drift { from { transform: none; } to { transform: translateY(-38%); } }
 @keyframes sweep { 0%, 12% { --pos: calc(-9% - var(--half)); animation-timing-function: cubic-bezier(.55, 0, .35, 1); } 64%, 100% { --pos: calc(109% + var(--half)); } }
-@keyframes read { 0%, 14% { transform: none; } 64%, 100% { transform: translateY(-42%); } }
+@keyframes read { 0%, 14% { transform: none; } 64%, 100% { transform: translateY(-16%); } }
 @keyframes stamp-in { 0% { opacity: 0; scale: .7; } 3%, 9% { opacity: 1; scale: 1; } 13%, 100% { opacity: 0; scale: .9; } }
 @keyframes stamp-out { 0%, 61% { opacity: 0; scale: .7; } 67%, 88% { opacity: 1; scale: 1; } 94%, 100% { opacity: 0; scale: 1; } }
 @keyframes rail { 0%, 10% { opacity: 0; } 14%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
